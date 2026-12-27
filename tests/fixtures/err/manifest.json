@@ -1,0 +1,282 @@
+{
+  "dev": [
+    {
+      "name": "dev_01_blank_zone_name",
+      "file": "dev/dev_01_blank_zone_name.err",
+      "expected_rule": "E001_BLANK_OR_BAD_NAME",
+      "returncode": 1,
+      "severe": 2,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_02_missing_outside_layer",
+      "file": "dev/dev_02_missing_outside_layer.err",
+      "expected_rule": "E002_MISSING_OUTSIDE_LAYER",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_03_low_specific_heat",
+      "file": "dev/dev_03_low_specific_heat.err",
+      "expected_rule": "E003_LOW_SPECIFIC_HEAT",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_04_missing_construction_ref",
+      "file": "dev/dev_04_missing_construction_ref.err",
+      "expected_rule": "E004_MISSING_REFERENCE",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 3
+    },
+    {
+      "name": "dev_05_missing_material_ref",
+      "file": "dev/dev_05_missing_material_ref.err",
+      "expected_rule": "E004_MISSING_REFERENCE",
+      "returncode": 1,
+      "severe": 2,
+      "fatal": 1,
+      "warning": 4
+    },
+    {
+      "name": "dev_06_duplicate_zone_name",
+      "file": "dev/dev_06_duplicate_zone_name.err",
+      "expected_rule": "E005_DUPLICATE_NAME",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_07_duplicate_surface_name",
+      "file": "dev/dev_07_duplicate_surface_name.err",
+      "expected_rule": "E005_DUPLICATE_NAME",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_08_missing_required_thickness",
+      "file": "dev/dev_08_missing_required_thickness.err",
+      "expected_rule": "E006_MISSING_REQUIRED_FIELD",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_09_unknown_object_type",
+      "file": "dev/dev_09_unknown_object_type.err",
+      "expected_rule": "E007_UNKNOWN_OBJECT_TYPE",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_10_version_mismatch",
+      "file": "dev/dev_10_version_mismatch.err",
+      "expected_rule": "E008_VERSION_MISMATCH",
+      "returncode": 0,
+      "severe": 0,
+      "fatal": 0,
+      "warning": 6
+    },
+    {
+      "name": "dev_11_nonplanar_surface",
+      "file": "dev/dev_11_nonplanar_surface.err",
+      "expected_rule": "E009_SURFACE_GEOMETRY",
+      "returncode": 0,
+      "severe": 1,
+      "fatal": 0,
+      "warning": 5
+    },
+    {
+      "name": "dev_12_degenerate_surface",
+      "file": "dev/dev_12_degenerate_surface.err",
+      "expected_rule": "E009_SURFACE_GEOMETRY",
+      "returncode": 1,
+      "severe": 2,
+      "fatal": 1,
+      "warning": 3
+    },
+    {
+      "name": "dev_13_window_outside_wall",
+      "file": "dev/dev_13_window_outside_wall.err",
+      "expected_rule": "E010_WINDOW_OUTSIDE_WALL",
+      "returncode": 0,
+      "severe": 0,
+      "fatal": 0,
+      "warning": 4
+    },
+    {
+      "name": "dev_14_zone_no_surfaces",
+      "file": "dev/dev_14_zone_no_surfaces.err",
+      "expected_rule": "E011_ZONE_NO_SURFACES",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 7
+    },
+    {
+      "name": "dev_15_missing_weather",
+      "file": "dev/dev_15_missing_weather.err",
+      "expected_rule": "E012_WEATHER_MISSING_OR_BAD",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 2
+    },
+    {
+      "name": "dev_16_hvac_orphan_branch",
+      "file": "dev/dev_16_hvac_orphan_branch.err",
+      "expected_rule": "E014_HVAC_NODE_ERROR",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 4
+    },
+    {
+      "name": "dev_17_negative_conductivity",
+      "file": "dev/dev_17_negative_conductivity.err",
+      "expected_rule": "E015_OUT_OF_RANGE_VALUE",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_18_invalid_surface_type",
+      "file": "dev/dev_18_invalid_surface_type.err",
+      "expected_rule": "E016_INVALID_CHOICE_KEY",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "dev_19_missing_schedule_ref",
+      "file": "dev/dev_19_missing_schedule_ref.err",
+      "expected_rule": "E004_MISSING_REFERENCE",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 4
+    },
+    {
+      "name": "dev_20_invalid_absorptance",
+      "file": "dev/dev_20_invalid_absorptance.err",
+      "expected_rule": "E015_OUT_OF_RANGE_VALUE",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    }
+  ],
+  "holdout": [
+    {
+      "name": "holdout_01_blank_material_name",
+      "file": "holdout/holdout_01_blank_material_name.err",
+      "expected_rule": "E001_BLANK_OR_BAD_NAME",
+      "returncode": 1,
+      "severe": 2,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "holdout_02_specific_heat_10",
+      "file": "holdout/holdout_02_specific_heat_10.err",
+      "expected_rule": "E003_LOW_SPECIFIC_HEAT",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "holdout_03_missing_zone_ref",
+      "file": "holdout/holdout_03_missing_zone_ref.err",
+      "expected_rule": "E004_MISSING_REFERENCE",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 3
+    },
+    {
+      "name": "holdout_04_duplicate_material_name",
+      "file": "holdout/holdout_04_duplicate_material_name.err",
+      "expected_rule": "E005_DUPLICATE_NAME",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "holdout_05_unknown_hvac_class",
+      "file": "holdout/holdout_05_unknown_hvac_class.err",
+      "expected_rule": "E007_UNKNOWN_OBJECT_TYPE",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "holdout_06_version_22_1",
+      "file": "holdout/holdout_06_version_22_1.err",
+      "expected_rule": "E008_VERSION_MISMATCH",
+      "returncode": 0,
+      "severe": 0,
+      "fatal": 0,
+      "warning": 6
+    },
+    {
+      "name": "holdout_07_window_larger_than_wall",
+      "file": "holdout/holdout_07_window_larger_than_wall.err",
+      "expected_rule": "E010_WINDOW_OUTSIDE_WALL",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 3
+    },
+    {
+      "name": "holdout_08_invalid_bc_choice",
+      "file": "holdout/holdout_08_invalid_bc_choice.err",
+      "expected_rule": "E016_INVALID_CHOICE_KEY",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 0
+    },
+    {
+      "name": "holdout_09_hvac_duplicate_node",
+      "file": "holdout/holdout_09_hvac_duplicate_node.err",
+      "expected_rule": "E014_HVAC_NODE_ERROR",
+      "returncode": 1,
+      "severe": 1,
+      "fatal": 1,
+      "warning": 5
+    },
+    {
+      "name": "holdout_10_bad_window_u_value",
+      "file": "holdout/holdout_10_bad_window_u_value.err",
+      "expected_rule": "E015_OUT_OF_RANGE_VALUE",
+      "returncode": 0,
+      "severe": 0,
+      "fatal": 0,
+      "warning": 5
+    }
+  ],
+  "clean": {
+    "file": "clean_ok.err",
+    "returncode": 0,
+    "severe": 0,
+    "fatal": 0
+  }
+}

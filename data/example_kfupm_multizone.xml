@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gbXML xmlns="http://www.gbxml.org/schema" version="6.01" temperatureUnit="C" lengthUnit="Meters" areaUnit="SquareMeters" volumeUnit="CubicMeters" useSIUnitsForResults="true">
+  <Campus id="campus-kfupm-mz">
+    <Location>
+      <Name>KFUPM CDBE Building, Dhahran, Saudi Arabia</Name>
+      <Latitude>26.3071</Latitude>
+      <Longitude>50.1459</Longitude>
+      <Elevation>17.0</Elevation>
+    </Location>
+    <Building id="bldg-cdbe-mz" buildingType="SchoolOrUniversity">
+      <Name>KFUPM CDBE Multi-Zone Wing (6 Zones, 2 Storeys)</Name>
+      <Area>432.0</Area>
+      <BuildingStorey id="st-1"><Name>Level 1 (Ground)</Name><Level>0.0</Level></BuildingStorey>
+      <BuildingStorey id="st-2"><Name>Level 2 (Upper)</Name><Level>3.5</Level></BuildingStorey>
+
+      <!-- Level 1: South Studio (0..12 x 0..7), East Lab (12..18 x 0..7), North Corridor (0..18 x 7..12) -->
+      <Space id="sp-l1-studio" buildingStoreyIdRef="st-1">
+        <Name>L1 Design Studio</Name><Area>84.0</Area><Volume>294.0</Volume>
+        <PeopleNumber>18</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">9.5</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">7.5</EquipPowerPerArea>
+      </Space>
+      <Space id="sp-l1-lab" buildingStoreyIdRef="st-1">
+        <Name>L1 Energy Simulation Lab</Name><Area>42.0</Area><Volume>147.0</Volume>
+        <PeopleNumber>12</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">11.0</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">16.0</EquipPowerPerArea>
+      </Space>
+      <Space id="sp-l1-corr" buildingStoreyIdRef="st-1">
+        <Name>L1 North Corridor</Name><Area>90.0</Area><Volume>315.0</Volume>
+        <PeopleNumber>6</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">5.5</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">1.5</EquipPowerPerArea>
+      </Space>
+
+      <!-- Level 2: Lecture Hall (0..12 x 0..7), Faculty Offices (12..18 x 0..7), Upper Corridor (0..18 x 7..12) -->
+      <Space id="sp-l2-hall" buildingStoreyIdRef="st-2">
+        <Name>L2 Lecture Hall</Name><Area>84.0</Area><Volume>294.0</Volume>
+        <PeopleNumber>30</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">9.0</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">5.0</EquipPowerPerArea>
+      </Space>
+      <Space id="sp-l2-offices" buildingStoreyIdRef="st-2">
+        <Name>L2 Faculty Offices</Name><Area>42.0</Area><Volume>147.0</Volume>
+        <PeopleNumber>6</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">8.0</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">8.5</EquipPowerPerArea>
+      </Space>
+      <Space id="sp-l2-corr" buildingStoreyIdRef="st-2">
+        <Name>L2 North Corridor</Name><Area>90.0</Area><Volume>315.0</Volume>
+        <PeopleNumber>5</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">5.5</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">1.5</EquipPowerPerArea>
+      </Space>
+    </Building>
+
+    <!-- ============ LEVEL 1 EXTERIOR WALLS & SLABS ============ -->
+    <Surface id="s-l1-studio-south" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-studio"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l1-studio-s" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>1.5</Coordinate><Coordinate>0</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>10.5</Coordinate><Coordinate>0</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>10.5</Coordinate><Coordinate>0</Coordinate><Coordinate>2.8</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>1.5</Coordinate><Coordinate>0</Coordinate><Coordinate>2.8</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l1-studio-west" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-studio"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l1-studio-w" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>5.5</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>1.5</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>1.5</Coordinate><Coordinate>2.7</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>5.5</Coordinate><Coordinate>2.7</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l1-studio-floor" surfaceType="SlabOnGrade" constructionIdRef="con-slab">
+      <AdjacentSpaceId spaceIdRef="sp-l1-studio"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <Surface id="s-l1-lab-south" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-lab"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l1-lab-s" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>13.0</Coordinate><Coordinate>0</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>17.0</Coordinate><Coordinate>0</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>17.0</Coordinate><Coordinate>0</Coordinate><Coordinate>2.7</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>13.0</Coordinate><Coordinate>0</Coordinate><Coordinate>2.7</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l1-lab-east" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-lab"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l1-lab-e" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>1.5</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>5.5</Coordinate><Coordinate>0.9</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>5.5</Coordinate><Coordinate>2.7</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>1.5</Coordinate><Coordinate>2.7</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l1-lab-floor" surfaceType="SlabOnGrade" constructionIdRef="con-slab">
+      <AdjacentSpaceId spaceIdRef="sp-l1-lab"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <Surface id="s-l1-corr-north" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l1-corr-n" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>14</Coordinate><Coordinate>12</Coordinate><Coordinate>1.0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>4</Coordinate><Coordinate>12</Coordinate><Coordinate>1.0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>4</Coordinate><Coordinate>12</Coordinate><Coordinate>2.6</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>14</Coordinate><Coordinate>12</Coordinate><Coordinate>2.6</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l1-corr-west" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="s-l1-corr-east" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="s-l1-corr-floor" surfaceType="SlabOnGrade" constructionIdRef="con-slab">
+      <AdjacentSpaceId spaceIdRef="sp-l1-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <!-- ============ LEVEL 1 COUPLED INTERIOR PARTITIONS ============ -->
+    <Surface id="p-l1-studio-lab" surfaceType="InteriorWall" constructionIdRef="con-int-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-studio"/>
+      <AdjacentSpaceId spaceIdRef="sp-l1-lab"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="p-l1-studio-corr" surfaceType="InteriorWall" constructionIdRef="con-int-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-studio"/>
+      <AdjacentSpaceId spaceIdRef="sp-l1-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="p-l1-lab-corr" surfaceType="InteriorWall" constructionIdRef="con-int-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l1-lab"/>
+      <AdjacentSpaceId spaceIdRef="sp-l1-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <!-- ============ INTER-FLOOR COUPLED SLABS (LEVEL 1 <-> LEVEL 2) ============ -->
+    <Surface id="slab-studio-hall" surfaceType="InteriorFloor" constructionIdRef="con-int-slab">
+      <AdjacentSpaceId spaceIdRef="sp-l1-studio"/>
+      <AdjacentSpaceId spaceIdRef="sp-l2-hall"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="slab-lab-offices" surfaceType="InteriorFloor" constructionIdRef="con-int-slab">
+      <AdjacentSpaceId spaceIdRef="sp-l1-lab"/>
+      <AdjacentSpaceId spaceIdRef="sp-l2-offices"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="slab-corr-l1-l2" surfaceType="InteriorFloor" constructionIdRef="con-int-slab">
+      <AdjacentSpaceId spaceIdRef="sp-l1-corr"/>
+      <AdjacentSpaceId spaceIdRef="sp-l2-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <!-- ============ LEVEL 2 EXTERIOR WALLS & ROOFS ============ -->
+    <Surface id="s-l2-hall-south" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-hall"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l2-hall-s" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>1.5</Coordinate><Coordinate>0</Coordinate><Coordinate>4.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>10.5</Coordinate><Coordinate>0</Coordinate><Coordinate>4.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>10.5</Coordinate><Coordinate>0</Coordinate><Coordinate>6.3</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>1.5</Coordinate><Coordinate>0</Coordinate><Coordinate>6.3</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l2-hall-west" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-hall"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="s-l2-hall-roof" surfaceType="Roof" constructionIdRef="con-roof">
+      <AdjacentSpaceId spaceIdRef="sp-l2-hall"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <Surface id="s-l2-off-south" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-offices"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l2-off-s" openingType="OperableWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>13.0</Coordinate><Coordinate>0</Coordinate><Coordinate>4.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>17.0</Coordinate><Coordinate>0</Coordinate><Coordinate>4.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>17.0</Coordinate><Coordinate>0</Coordinate><Coordinate>6.2</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>13.0</Coordinate><Coordinate>0</Coordinate><Coordinate>6.2</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l2-off-east" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-offices"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l2-off-e" openingType="OperableWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>1.5</Coordinate><Coordinate>4.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>5.5</Coordinate><Coordinate>4.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>5.5</Coordinate><Coordinate>6.2</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>1.5</Coordinate><Coordinate>6.2</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l2-off-roof" surfaceType="Roof" constructionIdRef="con-roof">
+      <AdjacentSpaceId spaceIdRef="sp-l2-offices"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <Surface id="s-l2-corr-north" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+      <Opening id="w-l2-corr-n" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <PlanarGeometry><PolyLoop>
+          <CartesianPoint><Coordinate>14</Coordinate><Coordinate>12</Coordinate><Coordinate>4.5</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>4</Coordinate><Coordinate>12</Coordinate><Coordinate>4.5</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>4</Coordinate><Coordinate>12</Coordinate><Coordinate>6.1</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>14</Coordinate><Coordinate>12</Coordinate><Coordinate>6.1</Coordinate></CartesianPoint>
+        </PolyLoop></PlanarGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="s-l2-corr-west" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="s-l2-corr-east" surfaceType="ExteriorWall" constructionIdRef="con-ext-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="s-l2-corr-roof" surfaceType="Roof" constructionIdRef="con-roof">
+      <AdjacentSpaceId spaceIdRef="sp-l2-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>12</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>12</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <!-- ============ LEVEL 2 COUPLED INTERIOR PARTITIONS ============ -->
+    <Surface id="p-l2-hall-off" surfaceType="InteriorWall" constructionIdRef="con-int-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-hall"/>
+      <AdjacentSpaceId spaceIdRef="sp-l2-offices"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>0</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="p-l2-hall-corr" surfaceType="InteriorWall" constructionIdRef="con-int-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-hall"/>
+      <AdjacentSpaceId spaceIdRef="sp-l2-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+    <Surface id="p-l2-off-corr" surfaceType="InteriorWall" constructionIdRef="con-int-wall">
+      <AdjacentSpaceId spaceIdRef="sp-l2-offices"/>
+      <AdjacentSpaceId spaceIdRef="sp-l2-corr"/>
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>3.5</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>12</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>7</Coordinate><Coordinate>7.0</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+
+    <!-- ============ EXTERIOR SHADING OVERHANG ============ -->
+    <Surface id="shade-south-canopy" surfaceType="Shade">
+      <PlanarGeometry><PolyLoop>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>-1.2</Coordinate><Coordinate>3.4</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>-1.2</Coordinate><Coordinate>3.4</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>3.4</Coordinate></CartesianPoint>
+        <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>3.4</Coordinate></CartesianPoint>
+      </PolyLoop></PlanarGeometry>
+    </Surface>
+  </Campus>
+
+  <Construction id="con-ext-wall"><Name>SBC 601 Insulated Wall</Name><R-value unit="SquareMeterKPerW">2.85</R-value></Construction>
+  <Construction id="con-roof"><Name>SBC 601 Insulated Roof</Name><R-value unit="SquareMeterKPerW">4.60</R-value></Construction>
+  <Construction id="con-slab"><Name>Insulated Ground Slab</Name><R-value unit="SquareMeterKPerW">2.20</R-value></Construction>
+  <Construction id="con-int-wall"><Name>Interior Gypsum Partition</Name><R-value unit="SquareMeterKPerW">0.45</R-value></Construction>
+  <Construction id="con-int-slab"><Name>Interior Concrete Floor Slab</Name><R-value unit="SquareMeterKPerW">0.65</R-value></Construction>
+  <WindowType id="wt-lowe"><Name>Double Low-E Argon Glazing</Name><U-value unit="WPerSquareMeterK">1.95</U-value><SolarHeatGainCoeff>0.26</SolarHeatGainCoeff></WindowType>
+</gbXML>

@@ -1,0 +1,64 @@
+{
+  "training_archive": "P09P_20261125T000341Z_d8051e5a_REVIEW.zip",
+  "training_archive_sha256": "850e43fda80f852e7518ba236ac4cc3491f42b8191a288fafadb6ed2a31d6640",
+  "training_archive_case": "cases/condfd_c1_5_tighter",
+  "training_idf_sha256": "e42090cad12ad96ae72bc72e3b202d78fb12e46debee1702f15e7b99384e36b6",
+  "training_trace_sha256": "539ef13f362ccfc6ef1832dcc2c2974d06b82cbd63bc3e533f4ea846d6c1f732",
+  "training_density_candidates_kg_m3": [
+    400,
+    800,
+    1200
+  ],
+  "comparison_window_hours": 120,
+  "holdout_profile": [
+    [
+      4,
+      -7
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      17,
+      7
+    ],
+    [
+      24,
+      1
+    ]
+  ],
+  "space_discretization_constant": 1.5,
+  "inside_face_temperature_tolerance_K": 0.0002,
+  "solver_choice_evidence": {
+    "condfd_c1_5_tighter": {
+      "rmse_vs_analytical_W": 0.40085223842539497,
+      "bias_vs_analytical_W": 0.025922679524184863
+    },
+    "condfd_c1_0_tighter": {
+      "rmse_vs_analytical_W": 0.3985776963077395,
+      "bias_vs_analytical_W": 0.09496593149536352
+    }
+  },
+  "audited_native_training_library": {
+    "p09q_archive": "P09Q_20261125T000819Z_4b6623d7_REVIEW.zip",
+    "p09q_archive_sha256": "1a4eba2b17c5a4c8ed138a9eb80b6c1c4083802d07f1423d17577c4cc794f377",
+    "candidates": {
+      "400": {
+        "idf_sha256": "6fe83e5fd0152aaaab01565e027e05a185e50ec1c7534ed9988d3ada4b21db08",
+        "trace_sha256": "63edc06d3946f21dcea8dff67a75f429bf14e281d5f7d66c6647ba15645d2084",
+        "source_member": "cases/training_density_400/energyplus_utc.csv"
+      },
+      "800": {
+        "idf_sha256": "e42090cad12ad96ae72bc72e3b202d78fb12e46debee1702f15e7b99384e36b6",
+        "trace_sha256": "539ef13f362ccfc6ef1832dcc2c2974d06b82cbd63bc3e533f4ea846d6c1f732",
+        "source_member": "source_snapshot/data/training_density_800.csv"
+      },
+      "1200": {
+        "idf_sha256": "0a85558caefa926cac62d55dcec082a9e0eebda0207d05ff29a22ccb9b105229",
+        "trace_sha256": "784087d7e18d414822058b52ad8245e32e71360ffef0da13c4385918516c2f95",
+        "source_member": "cases/training_density_1200/energyplus_utc.csv"
+      }
+    }
+  }
+}

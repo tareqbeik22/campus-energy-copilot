@@ -1,0 +1,24 @@
+{
+  "boundary_profile": [
+    [
+      6,
+      -5
+    ],
+    [
+      12,
+      -1
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      24,
+      2
+    ]
+  ],
+  "resistance_m2K_W": 3.2500004957514093,
+  "density_kg_m3": 800,
+  "thickness_m": 0.2,
+  "specific_heat_J_kgK": 1000
+}

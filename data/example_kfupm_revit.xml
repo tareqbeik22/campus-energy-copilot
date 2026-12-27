@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gbXML xmlns="http://www.gbxml.org/schema" version="6.01" temperatureUnit="C" lengthUnit="Meters" areaUnit="SquareMeters" volumeUnit="CubicMeters" useSIUnitsForResults="true">
+  <Campus id="campus-kfupm">
+    <Location>
+      <Name>KFUPM Campus, Dhahran, Saudi Arabia</Name>
+      <Latitude>26.3071</Latitude>
+      <Longitude>50.1459</Longitude>
+      <Elevation>17.0</Elevation>
+    </Location>
+    <Building id="bldg-cdbe" buildingType="SchoolOrUniversity">
+      <Name>KFUPM CDBE Design Studio (Revit Export)</Name>
+      <Area>360.0</Area>
+      <BuildingStorey id="storey-1">
+        <Name>Level 1</Name>
+        <Level>0.0</Level>
+      </BuildingStorey>
+      <BuildingStorey id="storey-2">
+        <Name>Level 2</Name>
+        <Level>3.2</Level>
+      </BuildingStorey>
+      <Space id="space-studio-1" buildingStoreyIdRef="storey-1">
+        <Name>Level 1 Architecture Studio</Name>
+        <Area>180.0</Area>
+        <Volume>576.0</Volume>
+        <PeopleNumber>20</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">9.5</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">6.0</EquipPowerPerArea>
+      </Space>
+      <Space id="space-studio-2" buildingStoreyIdRef="storey-2">
+        <Name>Level 2 Architecture Studio</Name>
+        <Area>180.0</Area>
+        <Volume>576.0</Volume>
+        <PeopleNumber>20</PeopleNumber>
+        <LightPowerPerArea unit="WattPerSquareMeter">9.5</LightPowerPerArea>
+        <EquipPowerPerArea unit="WattPerSquareMeter">6.0</EquipPowerPerArea>
+      </Space>
+    </Building>
+    <Surface id="surf-south" surfaceType="ExteriorWall" constructionIdRef="con-wall-sbc">
+      <RectangularGeometry>
+        <Azimuth>180</Azimuth>
+        <Tilt>90</Tilt>
+        <Width>18.0</Width>
+        <Height>6.4</Height>
+      </RectangularGeometry>
+      <PlanarGeometry>
+        <PolyLoop>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+        </PolyLoop>
+      </PlanarGeometry>
+      <Opening id="win-south-1" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>180</Azimuth><Width>5.5</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+      <Opening id="win-south-2" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>180</Azimuth><Width>5.5</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="surf-east" surfaceType="ExteriorWall" constructionIdRef="con-wall-sbc">
+      <RectangularGeometry><Azimuth>90</Azimuth><Tilt>90</Tilt><Width>10.0</Width><Height>6.4</Height></RectangularGeometry>
+      <PlanarGeometry>
+        <PolyLoop>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>10</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>10</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>0</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+        </PolyLoop>
+      </PlanarGeometry>
+      <Opening id="win-east-1" openingType="OperableWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>90</Azimuth><Width>3.0</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+      <Opening id="win-east-2" openingType="OperableWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>90</Azimuth><Width>3.0</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="surf-west" surfaceType="ExteriorWall" constructionIdRef="con-wall-sbc">
+      <RectangularGeometry><Azimuth>270</Azimuth><Tilt>90</Tilt><Width>10.0</Width><Height>6.4</Height></RectangularGeometry>
+      <PlanarGeometry>
+        <PolyLoop>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>10</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>0</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>10</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+        </PolyLoop>
+      </PlanarGeometry>
+      <Opening id="win-west-1" openingType="OperableWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>270</Azimuth><Width>2.5</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+      <Opening id="win-west-2" openingType="OperableWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>270</Azimuth><Width>2.5</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="surf-north" surfaceType="ExteriorWall" constructionIdRef="con-wall-sbc">
+      <RectangularGeometry><Azimuth>0</Azimuth><Tilt>90</Tilt><Width>18.0</Width><Height>6.4</Height></RectangularGeometry>
+      <PlanarGeometry>
+        <PolyLoop>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>10</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>10</Coordinate><Coordinate>0</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>0</Coordinate><Coordinate>10</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+          <CartesianPoint><Coordinate>18</Coordinate><Coordinate>10</Coordinate><Coordinate>6.4</Coordinate></CartesianPoint>
+        </PolyLoop>
+      </PlanarGeometry>
+      <Opening id="win-north-1" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>0</Azimuth><Width>4.5</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+      <Opening id="win-north-2" openingType="FixedWindow" windowTypeIdRef="wt-lowe">
+        <RectangularGeometry><Azimuth>0</Azimuth><Width>4.5</Width><Height>1.8</Height></RectangularGeometry>
+      </Opening>
+    </Surface>
+    <Surface id="surf-roof" surfaceType="Roof" constructionIdRef="con-roof-sbc">
+      <RectangularGeometry><Azimuth>0</Azimuth><Tilt>0</Tilt><Width>18.0</Width><Height>10.0</Height></RectangularGeometry>
+    </Surface>
+    <Surface id="surf-floor" surfaceType="SlabOnGrade" constructionIdRef="con-floor-sbc">
+      <RectangularGeometry><Azimuth>0</Azimuth><Tilt>180</Tilt><Width>18.0</Width><Height>10.0</Height></RectangularGeometry>
+    </Surface>
+  </Campus>
+  <Construction id="con-wall-sbc">
+    <Name>SBC 601 Insulated Concrete Wall</Name>
+    <LayerId layerIdRef="lay-wall"/>
+  </Construction>
+  <Construction id="con-roof-sbc">
+    <Name>SBC 601 Insulated Roof</Name>
+    <LayerId layerIdRef="lay-roof"/>
+  </Construction>
+  <Construction id="con-floor-sbc">
+    <Name>Insulated Concrete Slab</Name>
+    <R-value unit="SquareMeterKPerW">2.45</R-value>
+  </Construction>
+  <Layer id="lay-wall">
+    <MaterialId materialIdRef="mat-concrete-200"/>
+    <MaterialId materialIdRef="mat-xps-80"/>
+    <MaterialId materialIdRef="mat-plaster-20"/>
+  </Layer>
+  <Layer id="lay-roof">
+    <MaterialId materialIdRef="mat-concrete-200"/>
+    <MaterialId materialIdRef="mat-xps-120"/>
+  </Layer>
+  <Material id="mat-concrete-200">
+    <Name>Cast Concrete 200mm</Name>
+    <Thickness unit="Millimeters">200</Thickness>
+    <Conductivity unit="WPerMeterK">1.40</Conductivity>
+  </Material>
+  <Material id="mat-xps-80">
+    <Name>XPS Insulation 80mm</Name>
+    <Thickness unit="Millimeters">80</Thickness>
+    <Conductivity unit="WPerMeterK">0.029</Conductivity>
+  </Material>
+  <Material id="mat-xps-120">
+    <Name>XPS Insulation 120mm</Name>
+    <Thickness unit="Millimeters">120</Thickness>
+    <Conductivity unit="WPerMeterK">0.029</Conductivity>
+  </Material>
+  <Material id="mat-plaster-20">
+    <Name>Gypsum Plaster 20mm</Name>
+    <Thickness unit="Millimeters">20</Thickness>
+    <Conductivity unit="WPerMeterK">0.40</Conductivity>
+  </Material>
+  <WindowType id="wt-lowe">
+    <Name>Double Low-E Argon Glazing</Name>
+    <U-value unit="WPerSquareMeterK">1.85</U-value>
+    <SolarHeatGainCoeff solarIncidentAngle="0">0.24</SolarHeatGainCoeff>
+  </WindowType>
+</gbXML>

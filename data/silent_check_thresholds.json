@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "description": "Centralized numeric thresholds for FEAT-02 Silent Error Detector (S01-S11) with explicit sources.",
+  "thresholds": {
+    "S01_max_distance_km": {
+      "value": 50.0,
+      "unit": "km",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S01_max_elevation_diff_m": {
+      "value": 200.0,
+      "unit": "m",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S02_polar_glazing_share_warn": {
+      "value": 0.60,
+      "unit": "fraction",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S03_max_electric_latent_fraction": {
+      "value": 0.25,
+      "unit": "fraction",
+      "source_ar": "اختيار المشروع (المكاتب والفصول النموذجية 0.0–0.10 وفق دليل ASHRAE Fundamentals)",
+      "source_en": "Project choice (typical office/classroom electric plug latent fraction is 0.0-0.10 per ASHRAE Fundamentals)"
+    },
+    "S04_vertex_snap_tolerance_m": {
+      "value": 0.005,
+      "unit": "m",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S05_max_unmet_hours": {
+      "value": 300.0,
+      "unit": "hours/year",
+      "source_ar": "ASHRAE Standard 90.1-2019 Section G3.1.2.3 (حد 300 ساعة عدم تحقق سنوياً لمجموع التدفئة والتبريد)",
+      "source_en": "ASHRAE Standard 90.1-2019 Section G3.1.2.3 (300 combined heating+cooling unmet load hours/year limit)"
+    },
+    "S06_default_thermal_absorptance": {
+      "value": 0.90,
+      "unit": "dimensionless",
+      "source_ar": "EnergyPlus Input Output Reference — Material / Material:NoMass default",
+      "source_en": "EnergyPlus Input Output Reference — Material / Material:NoMass default"
+    },
+    "S06_default_solar_absorptance": {
+      "value": 0.70,
+      "unit": "dimensionless",
+      "source_ar": "EnergyPlus Input Output Reference — Material / Material:NoMass default",
+      "source_en": "EnergyPlus Input Output Reference — Material / Material:NoMass default"
+    },
+    "S06_default_visible_absorptance": {
+      "value": 0.70,
+      "unit": "dimensionless",
+      "source_ar": "EnergyPlus Input Output Reference — Material / Material:NoMass default",
+      "source_en": "EnergyPlus Input Output Reference — Material / Material:NoMass default"
+    },
+    "S07_window_u_min_W_m2K": {
+      "value": 0.50,
+      "unit": "W/(m2*K)",
+      "source_ar": "اختيار المشروع (أدنى حد عملي للزجاج الثلاثي الفائق)",
+      "source_en": "Project choice (practical lower bound for triple low-e glazing)"
+    },
+    "S07_window_u_max_W_m2K": {
+      "value": 6.50,
+      "unit": "W/(m2*K)",
+      "source_ar": "اختيار المشروع (الحد الأعلى العملي للزجاج الأحادي غير المعزول)",
+      "source_en": "Project choice (practical upper bound for single clear glazing)"
+    },
+    "S07_window_shgc_min": {
+      "value": 0.10,
+      "unit": "dimensionless",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S07_window_shgc_max": {
+      "value": 0.90,
+      "unit": "dimensionless",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S09_zero_solar_epsilon_GJ": {
+      "value": 1e-6,
+      "unit": "GJ",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S10_end_use_sum_tolerance_pct": {
+      "value": 2.0,
+      "unit": "%",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S10_hot_climate_mean_temp_C": {
+      "value": 22.0,
+      "unit": "degC",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S10_zero_cooling_epsilon_GJ": {
+      "value": 0.01,
+      "unit": "GJ",
+      "source_ar": "اختيار المشروع",
+      "source_en": "Project choice"
+    },
+    "S11_min_annual_days": {
+      "value": 365,
+      "unit": "days",
+      "source_ar": "السنة الميلادية الكاملة (365 يوماً)",
+      "source_en": "Full calendar year (365 days)"
+    }
+  }
+}

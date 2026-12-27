@@ -1,0 +1,8 @@
+{
+  "length_m": 15,
+  "width_m": 8,
+  "height_m": 3,
+  "layer_R_m2K_W": 3,
+  "internal_gain_W": 100,
+  "heating_setpoint_C": 22
+}

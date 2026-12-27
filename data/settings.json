@@ -1,0 +1,14 @@
+{
+  "project_root": "D:\\agent",
+  "python_executable": "D:\\agent\\.venv\\Scripts\\python.exe",
+  "energyplus_dir": "C:\\EnergyPlusV24-1-0",
+  "simulation_timeout_seconds": 180,
+  "monitor_interval_seconds": 0.5,
+  "minimum_start_available_fraction": 0.08,
+  "minimum_runtime_available_fraction": 0.04,
+  "low_memory_consecutive_samples": 5,
+  "max_parallel_runs": 1,
+  "query_timeout_seconds": 60,
+  "sql_max_bytes": 268435456,
+  "expected_python": "3.12.3"
+}

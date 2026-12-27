@@ -1,0 +1,8 @@
+{
+  "review_file": "P09H_20261124T223156Z_82e38516_REVIEW.zip",
+  "review_sha256": "d5a89c4182e95a22baa9818fad59e71ebdafb62e0eae627ea91b4e67a23e9971",
+  "source_member": "cases/fitted/energyplus_utc.csv",
+  "source_sha256": "757c641f1eda39529c6615e7b367878c7965dc1d54043fec5e2ea52e608b8b19",
+  "reference_idf_sha256": "884da1b36f38503680725304c6cc61eff6a1b400d14d28806a0ebae5d594d2f6",
+  "resistance_m2K_W": 3.2500004957514093
+}

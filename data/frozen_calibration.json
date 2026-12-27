@@ -1,0 +1,14 @@
+{
+  "source_review": "P09E_20261124T213737Z_2323034e_REVIEW.zip",
+  "source_review_sha256": "13d8041fbb80459184696eaba31299acc210786ecb282261f7192523b855dd5b",
+  "source_summary_sha256": "9411634f8fb0a2d08f4ad58356c663f4bdfb1e06c81a000874209ffb9de28462",
+  "training_setpoint_C": 20,
+  "fitted_layer_R_m2K_W": 3.2500004957514093,
+  "grid_layer_R_m2K_W": 3.5,
+  "synthetic_truth_layer_R": 3.25,
+  "preceding_transfer_review": "P09F_20261124T213957Z_10498a20_REVIEW.zip",
+  "preceding_transfer_review_sha256": "37c9857fcf55352509b79f4a9d26a09de2c52b4f3ca7bc5e5d6f76f987177b7d",
+  "preceding_transfer_summary_sha256": "1bab15f3a24c1f3e733f5bef7e83fb35a4e18711b8d8ad7258e61cab1844f8fd",
+  "boundary_review": "P09G_20261124T214310Z_270a30b1_REVIEW.zip",
+  "boundary_review_sha256": "ca040d9800a3abf59d1f88de3efd6455d6d5dd4295a7c1a369388f909a07884b"
+}
