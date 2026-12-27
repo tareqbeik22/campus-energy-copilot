@@ -20,7 +20,6 @@ pinned: false
 > **Quick Links**
 > - **Source Code (GitHub):** `<YOUR_GITHUB_URL>`
 > - **Live Interactive Demo (Hugging Face Spaces):** `<YOUR_HF_SPACE_URL>`
-> - **90-Second Demo Video:** `<YOUR_90S_DEMO_VIDEO_URL>`
 >
 > *Note: The live web demo opens in **English** by default with one-click switching to **Arabic** (`?lang=ar` or the top-bar language toggle).*
 
