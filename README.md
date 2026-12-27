@@ -18,7 +18,7 @@ pinned: false
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
 
 > **Quick Links**
-> - **Source Code (GitHub):** `<YOUR_GITHUB_URL>`
+> - **Source Code (GitHub):** [https://github.com/tareqbeik22/campus-energy-copilot](https://github.com/tareqbeik22/campus-energy-copilot)
 > - **Live Interactive Demo (Hugging Face Spaces):** `<YOUR_HF_SPACE_URL>`
 >
 > *Note: The live web demo opens in **English** by default with one-click switching to **Arabic** (`?lang=ar` or the top-bar language toggle).*
