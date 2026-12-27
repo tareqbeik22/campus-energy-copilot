@@ -1,0 +1,19 @@
+# Preserve exact bytes for all SHA-256-verified data, runtime, and fixture files
+# across Windows, Linux, macOS, and Docker clones (prevents CRLF/LF hash drift).
+data/** -text
+python/** -text
+web/** -text
+tests/fixtures/** -text
+package_manifest.json -text
+
+# Explicit safeguards for simulation & binary formats
+*.epw -text
+*.csv -text
+*.eio -text
+*.idf -text
+*.err -text
+*.xml -text
+*.json -text
+*.pdf binary
+*.jpg binary
+*.png binary
