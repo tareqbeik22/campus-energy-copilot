@@ -230,20 +230,32 @@ def _extract_assumptions(job_kind, job_summary, weather_meta, submitted_inputs=N
             rows.append(('total_floor_area_m2', round(tot_area, 2), 'm2', 'student_input_unsourced', 'Total conditioned floor area from 3D model'))
         if tot_win > 0:
             rows.append(('total_window_area_m2', round(tot_win, 2), 'm2', 'student_input_unsourced', 'Total exterior glazing area from 3D model'))
+        zo_map = (s.get('options') or {}).get('zone_overrides') or {}
+        lpd_src = 'student_input' if any('lpd_w_m2' in v for v in zo_map.values() if isinstance(v, dict)) else 'platform_default'
+        epd_src = 'student_input' if any('epd_w_m2' in v for v in zo_map.values() if isinstance(v, dict)) else 'platform_default'
+        ppl_src = 'student_input' if any('people' in v for v in zo_map.values() if isinstance(v, dict)) else 'platform_default'
         if mz_spaces:
             area_sum = sum(float(sp.get('area_m2') or 0.0) for sp in mz_spaces) or 1.0
             avg_lpd = sum(float(sp.get('area_m2') or 0.0) * float(sp.get('lpd_w_m2') or 0.0) for sp in mz_spaces) / area_sum
             avg_epd = sum(float(sp.get('area_m2') or 0.0) * float(sp.get('epd_w_m2') or 0.0) for sp in mz_spaces) / area_sum
             tot_ppl = sum(float(sp.get('people') or 0.0) for sp in mz_spaces)
-            rows.append(('lighting_power_density', round(avg_lpd, 2), 'W/m2', 'platform_default', 'Area-weighted lighting power density in Multi-Zone model'))
-            rows.append(('equipment_power_density', round(avg_epd, 2), 'W/m2', 'platform_default', 'Area-weighted electric equipment density in Multi-Zone model'))
-            rows.append(('total_occupants', round(tot_ppl, 2), 'people', 'platform_default', 'Total design occupants across all thermal zones'))
+            rows.append(('lighting_power_density', round(avg_lpd, 2), 'W/m2', lpd_src, 'Area-weighted lighting power density in Multi-Zone model'))
+            rows.append(('equipment_power_density', round(avg_epd, 2), 'W/m2', epd_src, 'Area-weighted electric equipment density in Multi-Zone model'))
+            rows.append(('total_occupants', round(tot_ppl, 2), 'people', ppl_src, 'Total design occupants across all thermal zones'))
         else:
             parsed_loads = _parse_idf_mz_loads(idf_text)
             if parsed_loads:
-                rows.append(('lighting_power_density', round(parsed_loads['avg_lpd'], 2), 'W/m2', 'platform_default', 'Area-weighted lighting power density parsed from model.idf'))
-                rows.append(('equipment_power_density', round(parsed_loads['avg_epd'], 2), 'W/m2', 'platform_default', 'Area-weighted electric equipment density parsed from model.idf'))
-                rows.append(('total_occupants', round(parsed_loads['total_ppl'], 2), 'people', 'platform_default', 'Total design occupants parsed from model.idf'))
+                rows.append(('lighting_power_density', round(parsed_loads['avg_lpd'], 2), 'W/m2', lpd_src, 'Area-weighted lighting power density parsed from model.idf'))
+                rows.append(('equipment_power_density', round(parsed_loads['avg_epd'], 2), 'W/m2', epd_src, 'Area-weighted electric equipment density parsed from model.idf'))
+                rows.append(('total_occupants', round(parsed_loads['total_ppl'], 2), 'people', ppl_src, 'Total design occupants parsed from model.idf'))
+        if zo_map:
+            rows.append((
+                'zone_overrides',
+                f'{len(zo_map)} zone(s): ' + ', '.join(sorted(str(k) for k in zo_map.keys())[:10]),
+                'override',
+                'student_input',
+                'Per-zone setpoint/load overrides applied by user',
+            ))
 
     # Standard platform solver & envelope defaults
     rows.extend([

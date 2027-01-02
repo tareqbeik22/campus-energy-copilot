@@ -33,6 +33,8 @@ Building energy simulation tools frequently suffer from a **socio-technical coor
 - **Annual Analysis & HVAC Comparison** — Run annual energy breakdowns, compare HVAC system configurations, and inspect hourly CSV outputs and structured HTML reports.
 - **What-If Sensitivity & Efficiency Lab** — Evaluate bundled efficiency packages or single-parameter sweeps (setpoints, SHGC, overhangs, orientation, wall/roof R-values) using the active climate file.
 - **Controlled CSV Calibration** — Validate time-series completeness before executing EnergyPlus (catching missing timestamps without launching the solver), record input fingerprints, and run synthetic reference-box calibration.
+- **Per-Zone Inspector & Editor (`ZONE-01`)** — Inspect area, volume, and floor per zone (or click any room directly in the 3D viewer) and apply validated per-zone overrides (`heating_setpoint_C`, `cooling_setpoint_C`, LPD, EPD, occupants, infiltration) across `ideal_loads`, `ptac_split`, and `packaged_vav` systems with full provenance and HTML-report transparency.
+- **Streamlined Icon-Launcher Dashboard (`UI-01` / `UI-02`)** — All six modules start neatly collapsed behind an icon grid with collapsible run-history drawers, a results counter badge, and a floating jump-to-result button.
 - **Code Reference & Bilingual UX** — Includes Saudi Building Code (SBC 601/602) reference envelope checks and a full **English / Arabic (LTR/RTL)** browser interface.
 
 ---
@@ -56,7 +58,7 @@ See [VERIFICATION_MATRIX.md](VERIFICATION_MATRIX.md) for the complete regression
 ## Software Architecture & Engineering Rigor
 
 - **Zero External Python Dependencies:** Built entirely on the **Python 3.12 standard library** (`http.server`, `sqlite3`, `xml.etree.ElementTree`, `hashlib`, `zipfile`, `unittest`, etc.) — no fragile `pip` dependency tree.
-- **Automated Test Suite:** `145` automated tests spanning unit tests, contract checks, silent-error guardrails (`S01–S11`), pre-deployment checks, and live EnergyPlus 24.1.0 ASHRAE 140 accuracy tests.
+- **Automated Test Suite:** `150` automated tests (`150/150 PASS`) spanning unit tests, contract checks, silent-error guardrails (`S01–S11`), per-zone override tests, security/header checks, and live EnergyPlus 24.1.0 ASHRAE 140 accuracy tests.
 - **Version-Agnostic EnergyPlus Wrapper:** Supports EnergyPlus `24.x`, `25.x`, and `26.x` (version auto-detection and configurable Docker build args).
 - **Cloud-Ready Multi-Session Web Server:** Runs as a non-root container on port `7860` with concurrency limits (`CEC_MAX_CONCURRENT`), session isolation (`CEC_WORK_DIR`), and a `/health` endpoint.
 - **Optional LLM Integration:** Works **100% locally and deterministically** without any API key. If `GEMINI_API_KEY` is provided in the environment, optional PDF draft extraction is enabled while preserving full human review before simulation.
@@ -66,7 +68,7 @@ campus-energy-copilot/
 ├── python/                  # Zero-dependency backend, IDF generators, gbXML parser, guardrails & HTTP server
 ├── web/                     # Bilingual (EN/AR) single-page interface with interactive 3D/2D SVG viewers
 ├── data/                    # Official EPW weather files (incl. 725650TYCST.epw), ASHRAE 140 limits, examples
-├── tests/                   # 145 unit, guardrail, integration, and live ASHRAE 140 verification tests
+├── tests/                   # 150 unit, guardrail, per-zone, integration & live ASHRAE 140 verification tests
 ├── Dockerfile               # Non-root Ubuntu 22.04 + EnergyPlus container (port 7860)
 ├── VERIFICATION_MATRIX.md   # Tracked verification & regression audit matrix
 └── package_manifest.json    # SHA-256 integrity manifest for runtime files

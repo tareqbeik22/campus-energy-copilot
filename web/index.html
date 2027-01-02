@@ -175,6 +175,53 @@ bdi,td{font-variant-numeric:tabular-nums}
 .af-sup-item+.af-sup-item{border-top:1px dashed #e2ece6;padding-top:.45rem;margin-top:.1rem}
 .af-sup-mail{align-self:flex-start}
 .af-foot{padding:.55rem 1.2rem;background:#edf5f0;border-top:1px solid #d5e4db;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.79rem;color:#3d5750}
+.acc-drawer{border:1px solid #cde0d5;border-radius:10px;background:#fbfdfc;margin:.7rem 0;overflow:hidden}
+.acc-drawer>summary{list-style:none;cursor:pointer;padding:.72rem .95rem;font-weight:700;color:#0d5a50;background:#f3f9f6;display:flex;align-items:center;justify-content:space-between;gap:.6rem;user-select:none;transition:background .15s}
+.acc-drawer>summary::-webkit-details-marker{display:none}
+.acc-drawer>summary:hover{background:#e7f3ed}
+.acc-drawer>summary::after{content:'▸';font-size:.95rem;color:#0d5a50;transition:transform .18s ease}
+html[dir="rtl"] .acc-drawer>summary::after{content:'◂'}
+.acc-drawer[open]>summary::after{transform:rotate(90deg)}
+html[dir="rtl"] .acc-drawer[open]>summary::after{transform:rotate(-90deg)}
+.acc-drawer>.acc-body{padding:.85rem .95rem;border-top:1px solid #dfece5}
+.job-drawer{border:1px solid #cde0d5;border-radius:10px;background:#fff;margin:.6rem 0;overflow:hidden}
+.job-drawer[open]{border-color:#0d5a50;box-shadow:0 3px 12px rgba(13,90,80,.08)}
+.job-drawer>summary{list-style:none;cursor:pointer;padding:.68rem .9rem;font-weight:700;color:#152b2c;background:#f5faf7;display:flex;align-items:center;justify-content:space-between;gap:.6rem;user-select:none;transition:background .15s}
+.job-drawer>summary::-webkit-details-marker{display:none}
+.job-drawer>summary:hover{background:#e9f4ee}
+.job-drawer[open]>summary{background:#edf7f2;color:#0d5a50;border-bottom:1px solid #d5e5dc}
+.job-drawer>summary::after{content:'▸';font-size:.9rem;color:#0d5a50;flex:0 0 auto;transition:transform .18s ease}
+html[dir="rtl"] .job-drawer>summary::after{content:'◂'}
+.job-drawer[open]>summary::after{transform:rotate(90deg)}
+html[dir="rtl"] .job-drawer[open]>summary::after{transform:rotate(-90deg)}
+.job-drawer>.job-body{padding:.85rem .95rem}
+#jump-results-pill{position:fixed;bottom:1.1rem;inset-inline-end:1.1rem;z-index:900;padding:.58rem 1rem;border-radius:999px;background:#0d5a50;color:#fff;font-weight:700;font-size:.86rem;box-shadow:0 6px 20px rgba(13,90,80,.32);border:1px solid rgba(255,255,255,.25);cursor:pointer;transition:transform .15s,background .15s}
+#jump-results-pill:hover{background:#09473f;transform:translateY(-1px)}
+#jump-results-pill[hidden]{display:none}
+.tabs.icon-launcher{position:static;top:auto;z-index:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:.75rem;margin:1rem 0;border:none;background:transparent;padding:0}
+.mz-grid-2:has(#mz-revit-box[hidden]){grid-template-columns:1fr}
+.ze-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.5rem;max-height:220px;overflow-y:auto;margin-bottom:.75rem}
+.ze-row{display:flex;flex-direction:column;gap:.18rem;padding:.55rem .7rem;border:1px solid #cde0d5;border-radius:8px;background:#fff;cursor:pointer;text-align:start;font:inherit;transition:border-color .15s,background .15s}
+.ze-row:hover{border-color:#0d5a50;background:#f4faf7}
+.ze-row.custom{border-color:#d97706;background:#fffbeb}
+.ze-row.active{border-color:#0d5a50;box-shadow:0 0 0 2px rgba(13,90,80,.22);background:#edf7f2}
+.ze-row-title{font-weight:700;font-size:.86rem;color:#152b2c;display:flex;justify-content:space-between;align-items:center;gap:.35rem}
+.ze-row-meta{font-size:.77rem;color:#526b64}
+.ze-form{border-top:1px dashed #cde0d5;padding-top:.75rem;margin-top:.35rem}
+.ze-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem}
+.ze-form-grid label{display:flex;flex-direction:column;gap:.2rem;font-size:.82rem;font-weight:600;color:#27443d}
+.ze-form-grid input{padding:.38rem .5rem;border:1px solid #9ab2a6;border-radius:6px;font:inherit;background:#fff}
+.tabs.icon-launcher button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.42rem;padding:1.05rem .75rem;border-radius:14px;border:1.5px solid #cde0d5;background:#fff;color:#152b2c;cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(13,90,80,.06);transition:transform .15s,border-color .15s,box-shadow .15s,background .15s;position:relative;font:inherit}
+.tabs.icon-launcher button:hover{transform:translateY(-2px);border-color:#0d5a50;background:#f4faf7}
+.tabs.icon-launcher button[aria-selected="true"]{background:#0d5a50;color:#fff;border-color:#0d5a50;box-shadow:0 6px 18px rgba(13,90,80,.24)}
+.tile-ico{font-size:1.85rem;line-height:1}
+.tile-lbl{font-weight:700;font-size:.88rem;line-height:1.25}
+.tile-caret{font-size:.78rem;opacity:.75;transition:transform .18s ease}
+.tabs.icon-launcher button[aria-selected="true"] .tile-caret{transform:rotate(180deg);opacity:1}
+.tile-badge{position:absolute;top:.48rem;inset-inline-end:.52rem;min-width:1.35rem;height:1.35rem;padding:0 .38rem;border-radius:999px;background:#d97706;color:#fff;font-size:.74rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.tile-badge[hidden]{display:none}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+[role="tabpanel"]:not([hidden]){animation:fadeSlide .18s ease-out;margin-top:.25rem}
 </style>
 </head>
 <body>
@@ -235,20 +282,24 @@ bdi,td{font-variant-numeric:tabular-nums}
 </div>
 </div>
 
-<nav class="tabs" role="tablist" aria-label="Workspace sections / أقسام مساحة العمل">
-<button id="tab-building" type="button" role="tab" aria-selected="true" aria-controls="panel-building" data-i18n="tabBuilding">1. تعريف مبناي</button>
-<button id="tab-chapter2" type="button" role="tab" aria-selected="false" aria-controls="panel-chapter2" data-i18n="tabChapter2">2. التحليل السنوي وتفصيل الطاقة</button>
-<button id="tab-hvac" type="button" role="tab" aria-selected="false" aria-controls="panel-hvac" data-i18n="tabHvac">3. مقارنة أنظمة التكييف (HVAC)</button>
-<button id="tab-whatif" type="button" role="tab" aria-selected="false" aria-controls="panel-whatif" data-i18n="tabWhatif">4. مختبر ماذا لو؟ (تحسين مبناك)</button>
-<button id="tab-calibration" type="button" role="tab" aria-selected="false" aria-controls="panel-calibration" data-i18n="tabCalibration">5. المعايرة ببيانات CSV</button>
+<nav class="tabs icon-launcher" role="tablist" aria-label="Workspace sections / أقسام مساحة العمل">
+<button id="tab-building" type="button" role="tab" aria-selected="false" aria-controls="panel-building"><span class="tile-ico" aria-hidden="true">🏗️</span><span class="tile-lbl" data-i18n="tabBuilding">1. تعريف مبناي</span><span class="tile-caret" aria-hidden="true">▾</span></button>
+<button id="tab-chapter2" type="button" role="tab" aria-selected="false" aria-controls="panel-chapter2"><span class="tile-ico" aria-hidden="true">📊</span><span class="tile-lbl" data-i18n="tabChapter2">2. التحليل السنوي وتفصيل الطاقة</span><span class="tile-caret" aria-hidden="true">▾</span></button>
+<button id="tab-hvac" type="button" role="tab" aria-selected="false" aria-controls="panel-hvac"><span class="tile-ico" aria-hidden="true">❄️</span><span class="tile-lbl" data-i18n="tabHvac">3. مقارنة أنظمة التكييف (HVAC)</span><span class="tile-caret" aria-hidden="true">▾</span></button>
+<button id="tab-whatif" type="button" role="tab" aria-selected="false" aria-controls="panel-whatif"><span class="tile-ico" aria-hidden="true">🔬</span><span class="tile-lbl" data-i18n="tabWhatif">4. مختبر ماذا لو؟ (تحسين مبناك)</span><span class="tile-caret" aria-hidden="true">▾</span></button>
+<button id="tab-calibration" type="button" role="tab" aria-selected="false" aria-controls="panel-calibration"><span class="tile-ico" aria-hidden="true">🎯</span><span class="tile-lbl" data-i18n="tabCalibration">5. المعايرة ببيانات CSV</span><span class="tile-caret" aria-hidden="true">▾</span></button>
+<button id="tab-results" type="button" role="tab" aria-selected="false" aria-controls="panel-results"><span id="results-badge" class="tile-badge" hidden>0</span><span class="tile-ico" aria-hidden="true">📋</span><span class="tile-lbl" data-i18n="tabResults">6. النتائج والتقارير</span><span class="tile-caret" aria-hidden="true">▾</span></button>
 </nav>
 
-<div id="panel-building" role="tabpanel" aria-labelledby="tab-building">
+<div id="panel-building" role="tabpanel" aria-labelledby="tab-building" hidden>
 <section aria-labelledby="building-title">
 <h2 id="building-title" data-i18n="buildingTitle">إنشاء نموذج ومحاكاته</h2>
 <div class="stepper" data-i18n="stepperBuilding">1. ارفع PDF أو JSON (أو أدخل يدوياً) ← 2. أكمل الحقول الناقصة ← 3. راجع المواصفات ← 4. شغّل EnergyPlus</div>
 <p data-i18n="buildingDesc">ارفع ملف PDF لاستخراج المواصفات بالذكاء الاصطناعي (مع إكمال أي قيمة مفقودة يدوياً)، أو ارفع ملف JSON، أو أدخل القيم مباشرةً ثم راجعها قبل التشغيل.</p>
 
+<details class="acc-drawer" id="drawer-import">
+<summary><span data-i18n="drawerImportTitle">استيراد نموذج جاهز (Revit gbXML · JSON · PDF بالذكاء الاصطناعي)</span></summary>
+<div class="acc-body">
 <div class="source-grid">
 <div class="source-card">
 <h3 data-i18n="pdfCardTitle">1) استخراج من ملف PDF (Gemini AI)</h3>
@@ -276,7 +327,13 @@ bdi,td{font-variant-numeric:tabular-nums}
 <button id="gbxml-sample" type="button" data-i18n="gbxmlSampleBtn">جرّب مثال Revit (KFUPM)</button>
 </div>
 </div>
+</div>
+</div>
+</details>
 
+<details class="acc-drawer" id="drawer-diagnose">
+<summary><span data-i18n="drawerDiagnoseTitle">مفسّر أخطاء EnergyPlus (eplusout.err)</span></summary>
+<div class="acc-body">
 <div id="diagnose-card" class="source-card" style="border-color:#93c5fd;background:#f0f7ff">
 <h3 data-i18n="diagCardTitle">4) مفسّر أخطاء EnergyPlus (eplusout.err)</h3>
 <p><small data-i18n="diagCardHint">ارفع ملف eplusout.err (وملف .idf اختيارياً لتحديد رقم السطر) لاستخراج السبب الأصلي وخطوات الإصلاح بقواعد ثابتة بدون تخمين (قراءة فقط، حد 5 MB).</small></p>
@@ -288,6 +345,7 @@ bdi,td{font-variant-numeric:tabular-nums}
 <div id="diag-result" role="status" aria-live="polite" style="margin-top:.6rem"></div>
 </div>
 </div>
+</details>
 
 <div id="pdf-status" role="status" aria-live="polite"></div>
 
@@ -332,6 +390,34 @@ bdi,td{font-variant-numeric:tabular-nums}
 </div>
 <div id="gbxml-validator-box" style="margin-top:.65rem"></div>
 
+<details class="acc-drawer" id="drawer-zone-editor">
+<summary><span>🎛️ <span data-i18n="drawerZoneEditorTitle">فحص وتعديل مواصفات كل منطقة (Per-Zone Inspector &amp; Editor)</span> <span id="zone-ov-badge" class="badge badge-extracted" hidden style="margin-inline-start:.4rem"></span></span></summary>
+<div class="acc-body">
+<p id="zone-editor-hint" style="margin:0 0 .6rem;font-size:.84rem;color:#475b56"></p>
+<div id="zone-editor-list" class="ze-list"></div>
+<div id="zone-editor-form" class="ze-form" hidden>
+<h4 id="ze-heading" style="margin:0 0 .5rem;color:#0d5a50"></h4>
+<div class="ze-form-grid">
+<label><span id="ze-lbl-heat">Heating Setpoint (°C)</span><input id="ze-heat" type="number" min="15" max="24" step="0.5" placeholder="20"></label>
+<label><span id="ze-lbl-cool">Cooling Setpoint (°C)</span><input id="ze-cool" type="number" min="21" max="30" step="0.5" placeholder="24"></label>
+<label><span id="ze-lbl-lpd">Lighting LPD (W/m²)</span><input id="ze-lpd" type="number" min="0" max="60" step="0.5" placeholder="10"></label>
+<label><span id="ze-lbl-epd">Equipment EPD (W/m²)</span><input id="ze-epd" type="number" min="0" max="100" step="0.5" placeholder="10"></label>
+<label><span id="ze-lbl-people">Occupants (People)</span><input id="ze-people" type="number" min="0" max="500" step="1" placeholder="15"></label>
+<label><span id="ze-lbl-infil">Infiltration (ACH)</span><input id="ze-infil" type="number" min="0" max="3" step="0.05" placeholder="0.35"></label>
+</div>
+<div class="row" style="margin-top:.65rem">
+<button id="ze-apply" type="button" class="primary"></button>
+<button id="ze-reset-one" type="button"></button>
+<button id="ze-reset-all" type="button"></button>
+</div>
+<small id="ze-status" style="display:block;margin-top:.35rem;color:#0d5a50;font-weight:600"></small>
+</div>
+</div>
+</details>
+
+<details class="acc-drawer" id="drawer-multizone">
+<summary><span data-i18n="drawerMultizoneTitle">محاكاة متعددة المناطق ثلاثية الأبعاد (Multi-Zone 3D واختيار نظام HVAC)</span></summary>
+<div class="acc-body">
 <div class="mz-studio" aria-labelledby="mz-studio-title">
 <div class="mz-studio-head">
 <h3 id="mz-studio-title" data-i18n="mzStudioTitle">محاكاة متعددة المناطق ثلاثية الأبعاد (Multi-Zone 3D) — مع أو بدون Revit</h3>
@@ -365,7 +451,7 @@ bdi,td{font-variant-numeric:tabular-nums}
 <button id="mz-param-run" type="button" class="primary" style="background:#005936;border-color:#005936" data-i18n="mzParamRunBtn">شغّل محاكاة Multi-Zone على مبناي</button>
 </div>
 </div>
-<div class="mz-box">
+<div id="mz-revit-box" class="mz-box" hidden>
 <h4 data-i18n="mzRevitHeading">ب) أو من ملف Revit (gbXML ثلاثي الأبعاد)</h4>
 <p style="margin:.2rem 0 .45rem;font-size:.82rem;color:#475b56" data-i18n="mzRevitDesc">يربط كل الجدران والأسقف المشتركة (AdjacentSpaceId) في ملف Revit الذي رفعته، أو يتيح تجربة مبنى KFUPM الجاهز ذي الـ 6 غرف بضغطة واحدة.</p>
 <div class="row" style="margin-top:.45rem">
@@ -375,6 +461,8 @@ bdi,td{font-variant-numeric:tabular-nums}
 </div>
 </div>
 </div>
+</div>
+</details>
 
 <div class="row">
 <button id="spec-review" type="button" data-i18n="specReview">راجع مواصفات المبنى</button>
@@ -382,6 +470,7 @@ bdi,td{font-variant-numeric:tabular-nums}
 <button id="spec-export" type="button" data-i18n="specExport">حفظ الإعدادات JSON</button>
 <button id="send-to-ch2" type="button" data-i18n="sendToCh2">انقل القيم للمختبر السنوي</button>
 </div>
+<small id="spec-run-hint" style="display:block;margin-top:.35rem;color:#526b64"></small>
 <div id="spec-result" role="status" aria-live="polite"></div>
 </section>
 </div>
@@ -432,7 +521,10 @@ bdi,td{font-variant-numeric:tabular-nums}
 </div>
 
 <div id="panel-calibration" role="tabpanel" aria-labelledby="tab-calibration" hidden>
-<section aria-labelledby="ashrae-title" style="margin-top:1rem">
+<details class="acc-drawer" id="drawer-cal-ashrae">
+<summary><span data-i18n="drawerCalAshraeTitle">1) المعايرة العامة لملف CSV واحد (معيار ASHRAE Guideline 14)</span></summary>
+<div class="acc-body">
+<section aria-labelledby="ashrae-title" style="margin-top:.25rem">
 <h2 id="ashrae-title" data-i18n="ashraeTitle">1) المعايرة العامة لملف CSV واحد (معيار ASHRAE Guideline 14) — لمبناك</h2>
 <div class="stepper" data-i18n="stepperAshrae">1. ارفع ملف القياس/المعايرة CSV (مثل ملف شتاء+صيف بعمود split) ← 2. افحص الأعمدة ← 3. شغّل معايرة EnergyPlus على مبناك ← 4. شاهد NMBE% وCV(RMSE)%</div>
 <p data-i18n="ashraeDesc">ارفع ملف CSV واحد فقط يحتوي على القياسات الساعية (مثل target_hvac_electricity_kwh وعمود split = calibration/validation وجداول الثرموستات). يقوم EnergyPlus تلقائياً بتوليد نماذج مبناك ومقارنتها مع القياس وحساب مؤشرات ASHRAE 14 الساعية (|NMBE| ≤ 10% وCV(RMSE) ≤ 30%).</p>
@@ -464,8 +556,13 @@ bdi,td{font-variant-numeric:tabular-nums}
 </div>
 <div id="ashrae-preview-result" role="status" aria-live="polite"></div>
 </section>
+</div>
+</details>
 
-<section aria-labelledby="monthly-title" style="margin-top:1rem">
+<details class="acc-drawer" id="drawer-cal-monthly">
+<summary><span data-i18n="drawerCalMonthlyTitle">2) معايرة الفواتير الشهرية للكهرباء (12 شهراً — ASHRAE 14 الشهري)</span></summary>
+<div class="acc-body">
+<section aria-labelledby="monthly-title" style="margin-top:.25rem">
 <h2 id="monthly-title" data-i18n="monthlyTitle">2) معايرة الفواتير الشهرية للكهرباء (12 شهراً — معيار ASHRAE 14 الشهري)</h2>
 <div class="stepper" data-i18n="stepperMonthly">1. أدخل قراءة فاتورة الكهرباء (kWh) لـ 12 شهراً ← 2. يقرأ مبناك وعدد الطوابق وجدول التشغيل والمدينة النشطة ← 3. شغّل EnergyPlus ← 4. تحقق من |NMBE| ≤ 5% وCV(RMSE) ≤ 15%</div>
 <p data-i18n="monthlyDesc">مخصّصة للطلاب ومديري المرافق الذين يملكون 12 فاتورة كهرباء شهرية (مثل فواتير الشركة السعودية للكهرباء SEC) بدون عداد ساعي. يشغّل EnergyPlus 5 نماذج غلاف سنوية ويختبر معامل أداء التبريد COP (2.2–4.0) ويحسب مؤشرات ASHRAE 14 الشهرية.</p>
@@ -485,8 +582,13 @@ bdi,td{font-variant-numeric:tabular-nums}
 <button id="monthly-run" type="button" class="primary" data-i18n="monthlyRunBtn">ابدأ معايرة الـ 12 فاتورة على مبناي</button>
 </div>
 </section>
+</div>
+</details>
 
-<h3 style="margin-top:1.25rem;color:var(--accent)" data-i18n="p10aLegacyHeading">3) المعايرة المرجعية للصندوق الحراري (ملفّا التدريب والتحقق)</h3>
+<details class="acc-drawer" id="drawer-cal-ref">
+<summary><span data-i18n="drawerCalRefTitle">3) المعايرة المرجعية للصندوق الحراري (ملفّا التدريب والتحقق CSV)</span></summary>
+<div class="acc-body">
+<h3 style="margin-top:.25rem;color:var(--accent)" data-i18n="p10aLegacyHeading">3) المعايرة المرجعية للصندوق الحراري (ملفّا التدريب والتحقق)</h3>
 <div class="stepper" data-i18n="stepperCal">1. اختر ملفَي التدريب والتحقق CSV ← 2. افحص الملفين ← 3. ابدأ المعايرة ← 4. اعرض تقرير المقارنة</div>
 <div id="calibration-grid" class="grid" aria-label="معايرة النموذج المرجعي">
 <section aria-labelledby="demo-title">
@@ -509,6 +611,8 @@ bdi,td{font-variant-numeric:tabular-nums}
 </details>
 </section>
 </div>
+</div>
+</details>
 </div>
 
 <div id="panel-hvac" role="tabpanel" aria-labelledby="tab-hvac" hidden>
@@ -606,6 +710,7 @@ bdi,td{font-variant-numeric:tabular-nums}
 </section>
 </div>
 
+<div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
 <section aria-labelledby="results-title">
 <h2 id="results-title" data-i18n="resultsTitle">حالة الجلسة</h2>
 <p id="message" role="status" aria-live="polite">جارٍ الاتصال بالجهاز المحلي…</p>
@@ -618,8 +723,13 @@ bdi,td{font-variant-numeric:tabular-nums}
 <button id="finish" type="button" data-i18n="finishButton">أنه الجلسة وجهّز حزمة المراجعة</button>
 </div>
 </section>
+</div>
+<button id="jump-results-pill" type="button" hidden></button>
 
-<footer class="academic-footer" aria-label="Platform Development and Academic Supervision">
+<details class="acc-drawer" id="drawer-credits" style="margin-top:1.1rem">
+<summary><span>🎓 <span data-i18n="drawerCreditsTitle">تطوير وإشراف المنصة الأكاديمية (KFUPM · CDBE)</span></span></summary>
+<div class="acc-body" style="padding:0">
+<footer class="academic-footer" style="margin-top:0;border:none;border-radius:0;box-shadow:none" aria-label="Platform Development and Academic Supervision">
 <div class="af-header">
 <span class="af-header-title"><span class="af-header-dot" aria-hidden="true"></span>تطوير وإشراف المنصة الأكاديمية · Platform Development &amp; Academic Supervision</span>
 <span class="af-header-badge">KFUPM · CDBE</span>
@@ -673,6 +783,8 @@ bdi,td{font-variant-numeric:tabular-nums}
 <span>بطاقة تعريفية خاصة بواجهة المنصة فقط ولا تُدرج في تقارير الطلاب المطبوعة.</span>
 </div>
 </footer>
+</div>
+</details>
 </main>
 <div id="report-modal" class="report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
 <div class="report-dialog">
@@ -780,6 +892,7 @@ const I18N = {
     tabHvac: '3. مقارنة أنظمة التكييف (HVAC)',
     tabWhatif: '4. مختبر ماذا لو؟ (تحسين مبناك)',
     tabCalibration: '5. المعايرة ببيانات CSV',
+    tabResults: '6. النتائج والتقارير',
     whatifTitle: 'مختبر «ماذا لو؟» — تحليل الحساسية وتحسين كفاءة مبناك',
     stepperWhatif: '1. يقرأ مبناك والمدينة النشطة تلقائياً ← 2. اختر باقة التحسين أو متغيراً واحداً ← 3. شغّل EnergyPlus ← 4. شاهد الوفر بالـ GJ والريال',
     whatifDesc: 'يختبر تلقائياً عدة تحسينات هندسية على مبناك الحالي (وبالطقس السعودي/المخصص المختار في الأعلى) خلال ثوانٍ، ويعرض جدول ورسوم مقارنة الأحمال وذروة التبريد وتقدير الوفر السنوي بالريال.',
@@ -979,6 +1092,14 @@ const I18N = {
     csvFormatSummary: 'صيغة ملفات CSV',
     csvFormatParts: ['استخدم ', ' مع 120 قيمة ساعية لكل ملف من ', ' إلى ', '، للنموذج نفسه وتحت جدول الحرارة الخارجي الخاص بكل سيناريو كما هو موثق في الحزمة.'],
     resultsTitle: 'حالة الجلسة',
+    drawerImportTitle: 'استيراد نموذج جاهز (Revit gbXML · JSON · PDF بالذكاء الاصطناعي)',
+    drawerDiagnoseTitle: 'مفسّر أخطاء EnergyPlus (eplusout.err)',
+    drawerMultizoneTitle: 'محاكاة متعددة المناطق ثلاثية الأبعاد (Multi-Zone 3D واختيار نظام HVAC)',
+    drawerCalAshraeTitle: '1) المعايرة العامة لملف CSV واحد (معيار ASHRAE Guideline 14)',
+    drawerCalMonthlyTitle: '2) معايرة الفواتير الشهرية للكهرباء (12 شهراً — ASHRAE 14 الشهري)',
+    drawerCalRefTitle: '3) المعايرة المرجعية للصندوق الحراري (ملفّا التدريب والتحقق CSV)',
+    drawerCreditsTitle: 'تطوير وإشراف المنصة الأكاديمية (KFUPM · CDBE)',
+    drawerZoneEditorTitle: 'فحص وتعديل مواصفات كل منطقة (Per-Zone Inspector & Editor)',
     finishButton: 'أنه الجلسة وجهّز حزمة المراجعة',
     connecting: 'جارٍ الاتصال بالجهاز المحلي…',
     finished: 'انتهت الجلسة. يظهر مسار ملف المراجعة في PowerShell بعد ضغط الحزمة.',
@@ -1172,6 +1293,7 @@ const I18N = {
     tabHvac: '3. HVAC Systems Comparison',
     tabWhatif: '4. What-If Optimization',
     tabCalibration: '5. Calibration (CSV)',
+    tabResults: '6. Results & Reports',
     whatifTitle: 'What-If Lab — Parametric Sensitivity & Retrofit Optimization',
     stepperWhatif: '1. Uses your active building & city → 2. Pick Retrofit Package or Single Parameter → 3. Run EnergyPlus → 4. Compare GJ & SAR savings',
     whatifDesc: 'Automatically simulates multiple efficiency upgrades on your building under the active city weather in seconds, comparing annual heating/cooling loads, peak kW demand, and estimated SAR/year savings.',
@@ -1371,6 +1493,14 @@ const I18N = {
     csvFormatSummary: 'CSV file format',
     csvFormatParts: ['Use ', ' with 120 hourly values per file from ', ' to ', ', for the same model and each scenario\'s exterior temperature schedule as documented in the package.'],
     resultsTitle: 'Session Status',
+    drawerImportTitle: 'Import Existing Model (Revit gbXML · JSON · PDF via AI)',
+    drawerDiagnoseTitle: 'EnergyPlus Error Explainer (eplusout.err)',
+    drawerMultizoneTitle: 'Multi-Zone 3D Simulation & HVAC Selector',
+    drawerCalAshraeTitle: '1) Single-CSV Building Calibration (ASHRAE Guideline 14)',
+    drawerCalMonthlyTitle: '2) Monthly Electricity Bills Calibration (12 Months — ASHRAE 14)',
+    drawerCalRefTitle: '3) Reference Box Calibration (Training & Holdout CSVs)',
+    drawerCreditsTitle: 'Platform Development & Academic Supervision (KFUPM · CDBE)',
+    drawerZoneEditorTitle: 'Per-Zone Inspector & Editor',
     finishButton: 'Finish session and bundle review',
     connecting: 'Connecting to local service…',
     finished: 'Session finished. The review archive path appears in PowerShell once bundled.',
@@ -1624,28 +1754,26 @@ let envelopeMode = 'uniform';
 let windowsEnabled = false;
 let ch2Preset = 'base_case';
 let ch2TwoZones = false;
-let activeTab = readSavedTab();
+const ALL_TABS = ['building', 'chapter2', 'hvac', 'whatif', 'calibration', 'results'];
+let activeTab = null;
 let lastPdfResult = null;
 const interpretations = {};
 
 function readSavedTab() {
-  try {
-    const saved = localStorage.getItem(TAB_STORAGE_KEY);
-    return ['building', 'chapter2', 'hvac', 'whatif', 'calibration'].includes(saved) ? saved : 'building';
-  } catch {
-    return 'building';
-  }
+  return null;
 }
 
 function setActiveTab(tab) {
-  activeTab = ['building', 'chapter2', 'hvac', 'whatif', 'calibration'].includes(tab) ? tab : 'building';
-  try { localStorage.setItem(TAB_STORAGE_KEY, activeTab); } catch {}
-  for (const name of ['building', 'chapter2', 'hvac', 'whatif', 'calibration']) {
+  activeTab = (tab && ALL_TABS.includes(tab)) ? tab : null;
+  for (const name of ALL_TABS) {
     const selected = name === activeTab;
-    $('tab-' + name).setAttribute('aria-selected', String(selected));
-    $('panel-' + name).hidden = !selected;
+    const btn = $('tab-' + name);
+    const panel = $('panel-' + name);
+    if (btn) btn.setAttribute('aria-selected', String(selected));
+    if (panel) panel.hidden = !selected;
   }
   if (activeTab === 'chapter2') renderCh2Svg();
+  if (activeTab === 'building') renderBuildingSvg();
 }
 
 function svgEl(tag, attrs = {}, text = null) {
@@ -1821,6 +1949,7 @@ function getPreviewPolygons(l, w, h) {
 
 function renderBuildingSvg() {
   renderProfileBar();
+  if (typeof renderZoneEditorList === 'function') renderZoneEditorList();
   const svg = $('building-svg');
   const meta = $('building-svg-meta');
   if (!svg || !meta) return;
@@ -1972,7 +2101,20 @@ function renderBuildingSvg() {
       if (insp) {
         const gNotes = gv?.zone_notes?.[f.block.id] || [];
         const gTxt = gNotes.length ? (' · ⚠ ' + gNotes.join('; ')) : (gv ? (lang === 'ar' ? ' · ✓ هندسة سليمة' : ' · ✓ Geometry OK') : '');
-        insp.textContent = (lang === 'ar' ? 'الغرفة المحددة: ' : 'Selected Room: ') + tip + gTxt;
+        const zOv = zoneOverrides[f.block.id];
+        const ovTxt = zOv ? (lang === 'ar' ? ' · 🎛️ مُعدَّلة' : ' · 🎛️ Custom') : '';
+        insp.replaceChildren();
+        const span = document.createElement('span');
+        span.textContent = (lang === 'ar' ? 'الغرفة المحددة: ' : 'Selected Room: ') + tip + gTxt + ovTxt + ' ';
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.style.cssText = 'font-size:.78rem;padding:.18rem .55rem;margin-inline-start:.35rem';
+        editBtn.textContent = lang === 'ar' ? 'تعديل هذه المنطقة' : 'Edit this Zone';
+        editBtn.addEventListener('click', e2 => {
+          e2.stopPropagation();
+          openZoneEditorFor(f.block);
+        });
+        insp.append(span, editBtn);
       }
       renderBuildingSvg();
     });
@@ -2706,7 +2848,9 @@ function updateControls() {
   $('pdf-extract').disabled ||= !$('pdf-file').files.length;
   $('gbxml-import').disabled ||= !$('gbxml-file').files.length;
   $('diag-run').disabled ||= !$('diag-err-file')?.files?.length;
-  $('gbxml-multizone-run').disabled ||= (!$('gbxml-file').files.length && !lastGbxmlId);
+  const hasRevit = Boolean($('gbxml-file').files.length || lastGbxmlId);
+  if ($('mz-revit-box')) $('mz-revit-box').hidden = !hasRevit;
+  $('gbxml-multizone-run').disabled ||= !hasRevit;
   $('epw-upload').disabled ||= !$('epw-file').files.length;
   $('spec-review').disabled ||= !allFieldsFilled();
   $('spec-export').disabled ||= !allFieldsFilled();
@@ -2715,6 +2859,17 @@ function updateControls() {
   $('sync-my-building').disabled ||= !hasDims;
   $('mz-param-run').disabled ||= !hasDims;
   $('spec-run').disabled ||= reviewedDraft === null;
+  const specRunHint = $('spec-run-hint');
+  if (reviewedDraft === null) {
+    const hintTxt = lang === 'ar'
+      ? 'ℹ️ لتفعيل زر «شغّل النموذج المُراجَع»، اضغط أولاً على «راجع مواصفات المبنى» للتحقق التحليلي.'
+      : 'ℹ️ To enable "Run reviewed model", click "Review building spec" first to verify the analytical balance.';
+    $('spec-run').title = hintTxt;
+    if (specRunHint) { specRunHint.textContent = hintTxt; specRunHint.hidden = false; }
+  } else {
+    $('spec-run').title = '';
+    if (specRunHint) { specRunHint.textContent = ''; specRunHint.hidden = true; }
+  }
 }
 
 async function request(path, data) {
@@ -3225,10 +3380,44 @@ function render(next, force = false) {
     renderBuildingSvg();
   }
   const copy = t();
-  $('results').replaceChildren();
+  const resultsEl = $('results');
+  resultsEl.replaceChildren();
+  const hasRunning = state.jobs.some(j => j.status === 'running');
+  const displayJobs = [];
   for (const [index, job] of state.jobs.entries()) {
     if (job.status === 'running') continue;
-    const box = add($('results'), 'section');
+    displayJobs.push({index, job});
+  }
+  displayJobs.reverse();
+  const resBadge = $('results-badge');
+  if (resBadge) {
+    if (displayJobs.length) {
+      resBadge.hidden = false;
+      resBadge.textContent = fmt.format(displayJobs.length);
+    } else {
+      resBadge.hidden = true;
+    }
+  }
+  const jumpPill = $('jump-results-pill');
+  if (jumpPill) {
+    if (hasRunning) {
+      jumpPill.hidden = false;
+      jumpPill.textContent = lang === 'ar' ? '⏳ جارٍ تشغيل المحاكاة…' : '⏳ Simulation running…';
+    } else if (displayJobs.length) {
+      const latestNum = fmt.format(displayJobs[0].index + 1);
+      const latestOk = displayJobs[0].job.status === 'workflow_completed';
+      jumpPill.hidden = false;
+      jumpPill.textContent = lang === 'ar'
+        ? `${latestOk ? '✓' : '⚠'} النتيجة #${latestNum} جاهزة — اضغط للعرض`
+        : `${latestOk ? '✓' : '⚠'} Run #${latestNum} ready — View result`;
+    } else {
+      jumpPill.hidden = true;
+    }
+  }
+  for (const [pos, entry] of displayJobs.entries()) {
+    const {index, job} = entry;
+    const det = add(resultsEl, 'details', undefined, 'job-drawer');
+    if (pos === 0) det.open = true;
     const type = job.kind === 'building' ? copy.typeBuilding
       : job.kind === 'chapter2' ? copy.typeChapter2
       : job.kind === 'hvac' ? copy.typeHvac
@@ -3239,7 +3428,10 @@ function render(next, force = false) {
       : job.kind === 'ashrae140_benchmark' ? copy.typeBenchmark
       : job.input_mode === 'bundled_synthetic_demo' ? copy.typeDemo : copy.typeUpload;
     const wBadge = job.weather_name ? ' · ' + job.weather_name : '';
-    add(box, 'h3', copy.runPrefix + fmt.format(index + 1) + (job.status === 'workflow_completed' ? ' · ' + type + wBadge : ''));
+    const statusIcon = job.status === 'workflow_completed' ? '✓ ' : '✗ ';
+    const sum = add(det, 'summary');
+    add(sum, 'span', statusIcon + copy.runPrefix + fmt.format(index + 1) + (job.status === 'workflow_completed' ? ' · ' + type + wBadge : ' · ' + (lang === 'ar' ? 'تعذّر الإكمال' : 'Failed')));
+    const box = add(det, 'div', undefined, 'job-body');
     if (job.status === 'workflow_completed' && job.kind === 'ashrae140_benchmark') {
       const ok = Boolean(job.overall_pass);
       const banner = add(box, 'p', (ok ? '✓ ' : '⚠ ') + (lang === 'ar'
@@ -4049,11 +4241,9 @@ buildHvacGrid();
 buildMonthlyGrid();
 $('lang-ar').addEventListener('click', () => applyLanguage('ar'));
 $('lang-en').addEventListener('click', () => applyLanguage('en'));
-$('tab-building').addEventListener('click', () => setActiveTab('building'));
-$('tab-chapter2').addEventListener('click', () => setActiveTab('chapter2'));
-$('tab-hvac').addEventListener('click', () => setActiveTab('hvac'));
-$('tab-whatif').addEventListener('click', () => setActiveTab('whatif'));
-$('tab-calibration').addEventListener('click', () => setActiveTab('calibration'));
+for (const name of ALL_TABS) {
+  $('tab-' + name)?.addEventListener('click', () => setActiveTab(activeTab === name ? null : name));
+}
 $('whatif-mode').addEventListener('change', syncWhatifUi);
 $('whatif-param').addEventListener('change', e => {
   $('whatif-values').value = WHATIF_DEFAULTS[e.target.value] || '22, 24, 25, 27';
@@ -4200,6 +4390,9 @@ async function collectMultizonePayload(sampleKind = null) {
   if (sampleKind || !file || fileMatchesImport || northAxisEditedAfterFileSelect) {
     options.north_axis_deg = Number($('ch2-north_axis_deg')?.value) || 0;
   }
+  if (typeof zoneOverrides === 'object' && Object.keys(zoneOverrides).length > 0) {
+    options.zone_overrides = zoneOverrides;
+  }
   if (sampleKind) {
     return {sample: sampleKind, options};
   }
@@ -4255,6 +4448,9 @@ async function collectParametricMultizonePayload() {
     cop: Number($('whatif-cop')?.value) || 3.0,
     tariff_sar_kwh: Number($('whatif-tariff')?.value) || 0.18
   };
+  if (typeof zoneOverrides === 'object' && Object.keys(zoneOverrides).length > 0) {
+    options.zone_overrides = zoneOverrides;
+  }
   return {parametric, options};
 }
 
@@ -4645,6 +4841,193 @@ async function bootstrapPublicSessionIfNeeded() {
   } catch {}
 }
 
+// ZONE-01: Per-Zone Inspector & Editor
+let zoneOverrides = {};
+let selectedZoneEditId = null;
+function _polyArea2d(poly) {
+  if (!Array.isArray(poly) || poly.length < 3) return 0;
+  let s = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    s += a[0] * b[1] - b[0] * a[1];
+  }
+  return Math.abs(s) * 0.5;
+}
+function updateZoneOverrideBadge() {
+  const b = $('zone-ov-badge');
+  if (!b) return;
+  const n = Object.keys(zoneOverrides).length;
+  if (n > 0) {
+    b.hidden = false;
+    b.textContent = lang === 'ar' ? `${n} مُعدَّلة` : `${n} custom`;
+  } else {
+    b.hidden = true;
+    b.textContent = '';
+  }
+}
+function _fillZoneEditorForm(block) {
+  const form = $('zone-editor-form');
+  if (!form || !block) return;
+  selectedZoneEditId = block.id;
+  selected3dRoomId = block.id;
+  form.hidden = false;
+  const ov = zoneOverrides[block.id] || {};
+  const area = _polyArea2d(block.poly2d);
+  const ht = Math.max(0.1, (block.z1 || 0) - (block.z0 || 0));
+  const vol = area * ht;
+  $('ze-heading').textContent = (lang === 'ar' ? 'تعديل المنطقة: ' : 'Editing Zone: ') +
+    `${block.name} (L${(block.floorIdx || 0) + 1} · ${area.toFixed(1)} m² · ${vol.toFixed(1)} m³)`;
+  $('ze-lbl-heat').textContent = lang === 'ar' ? 'ضبط التدفئة (°C, 15–24)' : 'Heating Setpoint (°C, 15–24)';
+  $('ze-lbl-cool').textContent = lang === 'ar' ? 'ضبط التبريد (°C, 21–30)' : 'Cooling Setpoint (°C, 21–30)';
+  $('ze-lbl-lpd').textContent = lang === 'ar' ? 'الإضاءة LPD (W/m²)' : 'Lighting LPD (W/m²)';
+  $('ze-lbl-epd').textContent = lang === 'ar' ? 'الأجهزة EPD (W/m²)' : 'Equipment EPD (W/m²)';
+  $('ze-lbl-people').textContent = lang === 'ar' ? 'عدد الشاغلين (People)' : 'Occupants (People)';
+  $('ze-lbl-infil').textContent = lang === 'ar' ? 'التسرب الهوائي (ACH)' : 'Infiltration (ACH)';
+  $('ze-heat').value = ov.heating_setpoint_C ?? '';
+  $('ze-cool').value = ov.cooling_setpoint_C ?? '';
+  $('ze-lpd').value = ov.lpd_w_m2 ?? '';
+  $('ze-epd').value = ov.epd_w_m2 ?? '';
+  $('ze-people').value = ov.people ?? '';
+  $('ze-infil').value = ov.infiltration_ach ?? '';
+  $('ze-apply').textContent = lang === 'ar' ? 'تطبيق على المنطقة' : 'Apply to Zone';
+  $('ze-reset-one').textContent = lang === 'ar' ? 'إعادة المنطقة للافتراضي' : 'Reset Zone';
+  $('ze-reset-all').textContent = lang === 'ar' ? 'مسح كل التعديلات' : 'Clear All Overrides';
+  $('ze-status').textContent = '';
+}
+function openZoneEditorFor(block) {
+  const dr = $('drawer-zone-editor');
+  if (dr) dr.open = true;
+  _fillZoneEditorForm(block);
+  renderZoneEditorList();
+  $('zone-editor-form')?.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+function renderZoneEditorList() {
+  const list = $('zone-editor-list');
+  const hint = $('zone-editor-hint');
+  if (!list) return;
+  const l = Number($('field-length_m')?.value) || 15;
+  const w = Number($('field-width_m')?.value) || 8;
+  const h = Number($('field-height_m')?.value) || 3;
+  const blocks = getPreviewPolygons(l, w, h);
+  const validIds = new Set(blocks.map(b => b.id));
+  for (const k of Object.keys(zoneOverrides)) {
+    if (!validIds.has(k)) delete zoneOverrides[k];
+  }
+  if (selectedZoneEditId && !validIds.has(selectedZoneEditId)) {
+    selectedZoneEditId = null;
+    if ($('zone-editor-form')) $('zone-editor-form').hidden = true;
+  }
+  if (hint) {
+    hint.textContent = lang === 'ar'
+      ? `عدد المناطق الحالية: ${blocks.length} — اضغط على أي منطقة أدناه (أو في العارض ثلاثي الأبعاد) لعرض مواصفاتها وتخصيصها قبل تشغيل محاكاة Multi-Zone.`
+      : `Active zones: ${blocks.length} — click any zone below (or in the 3D viewer) to inspect and override its setpoints or internal loads before running Multi-Zone simulation.`;
+  }
+  updateZoneOverrideBadge();
+  list.replaceChildren();
+  for (const b of blocks) {
+    const area = _polyArea2d(b.poly2d);
+    const ht = Math.max(0.1, (b.z1 || 0) - (b.z0 || 0));
+    const vol = area * ht;
+    const ov = zoneOverrides[b.id];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ze-row' + (ov ? ' custom' : '') + (b.id === selectedZoneEditId ? ' active' : '');
+    const tRow = document.createElement('div');
+    tRow.className = 'ze-row-title';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = b.name;
+    const tag = document.createElement('span');
+    tag.style.cssText = 'font-size:.7rem;padding:.08rem .4rem;border-radius:999px;font-weight:700;' +
+      (ov ? 'background:#fef3c7;color:#92400e;' : 'background:#e8f3ee;color:#0d5a50;');
+    tag.textContent = ov ? (lang === 'ar' ? 'مُعدَّلة' : 'Custom') : (lang === 'ar' ? 'افتراضي' : 'Default');
+    tRow.append(nameSpan, tag);
+    const mRow = document.createElement('div');
+    mRow.className = 'ze-row-meta';
+    let meta = `L${(b.floorIdx || 0) + 1} · ${area.toFixed(1)} m² · ${vol.toFixed(1)} m³`;
+    if (ov) {
+      const parts = [];
+      if (ov.cooling_setpoint_C != null) parts.push(`Cool ${ov.cooling_setpoint_C}°C`);
+      if (ov.heating_setpoint_C != null) parts.push(`Heat ${ov.heating_setpoint_C}°C`);
+      if (ov.lpd_w_m2 != null) parts.push(`LPD ${ov.lpd_w_m2}`);
+      if (ov.epd_w_m2 != null) parts.push(`EPD ${ov.epd_w_m2}`);
+      if (ov.people != null) parts.push(`Ppl ${ov.people}`);
+      if (ov.infiltration_ach != null) parts.push(`ACH ${ov.infiltration_ach}`);
+      if (parts.length) meta += ' · ' + parts.join(', ');
+    }
+    mRow.textContent = meta;
+    btn.append(tRow, mRow);
+    btn.addEventListener('click', () => {
+      _fillZoneEditorForm(b);
+      renderZoneEditorList();
+      renderBuildingSvg();
+    });
+    list.appendChild(btn);
+  }
+}
+$('ze-apply')?.addEventListener('click', () => {
+  if (!selectedZoneEditId) return;
+  const gHeat = Number($('ch2-heating_setpoint_C')?.value) || 20;
+  const gCool = Number($('ch2-cooling_setpoint_C')?.value) || 24;
+  const entry = {};
+  const parseOpt = (id) => {
+    const raw = $(id)?.value?.trim();
+    if (!raw) return null;
+    const v = Number(raw);
+    return Number.isFinite(v) ? v : NaN;
+  };
+  const hSp = parseOpt('ze-heat'), cSp = parseOpt('ze-cool');
+  const lpd = parseOpt('ze-lpd'), epd = parseOpt('ze-epd');
+  const ppl = parseOpt('ze-people'), inf = parseOpt('ze-infil');
+  const st = $('ze-status');
+  const fail = (msg) => { st.style.color = '#991b1b'; st.textContent = msg; };
+  if (hSp !== null && (Number.isNaN(hSp) || hSp < 15 || hSp > 24)) return fail(lang === 'ar' ? 'ضبط التدفئة يجب أن يكون بين 15 و24 °C.' : 'Heating setpoint must be in [15, 24] °C.');
+  if (cSp !== null && (Number.isNaN(cSp) || cSp < 21 || cSp > 30)) return fail(lang === 'ar' ? 'ضبط التبريد يجب أن يكون بين 21 و30 °C.' : 'Cooling setpoint must be in [21, 30] °C.');
+  const effH = hSp !== null ? hSp : gHeat;
+  const effC = cSp !== null ? cSp : gCool;
+  if ((hSp !== null || cSp !== null) && effC < effH + 1.0) return fail(lang === 'ar' ? 'التبريد يجب أن يكون أعلى من التدفئة بدرجة 1°C على الأقل.' : 'Cooling setpoint must be at least 1.0 °C above heating setpoint.');
+  if (lpd !== null && (Number.isNaN(lpd) || lpd < 0 || lpd > 60)) return fail(lang === 'ar' ? 'الإضاءة LPD يجب أن تكون بين 0 و60.' : 'LPD must be in [0, 60] W/m².');
+  if (epd !== null && (Number.isNaN(epd) || epd < 0 || epd > 100)) return fail(lang === 'ar' ? 'الأجهزة EPD يجب أن تكون بين 0 و100.' : 'EPD must be in [0, 100] W/m².');
+  if (ppl !== null && (Number.isNaN(ppl) || ppl < 0 || ppl > 500)) return fail(lang === 'ar' ? 'عدد الشاغلين يجب أن يكون بين 0 و500.' : 'Occupants must be in [0, 500].');
+  if (inf !== null && (Number.isNaN(inf) || inf < 0 || inf > 3)) return fail(lang === 'ar' ? 'التسرب الهوائي يجب أن يكون بين 0 و3 ACH.' : 'Infiltration must be in [0, 3] ACH.');
+  if (hSp !== null) entry.heating_setpoint_C = hSp;
+  if (cSp !== null) entry.cooling_setpoint_C = cSp;
+  if (lpd !== null) entry.lpd_w_m2 = lpd;
+  if (epd !== null) entry.epd_w_m2 = epd;
+  if (ppl !== null) entry.people = ppl;
+  if (inf !== null) entry.infiltration_ach = inf;
+  if (Object.keys(entry).length) {
+    zoneOverrides[selectedZoneEditId] = entry;
+    st.style.color = '#0d5a50';
+    st.textContent = lang === 'ar' ? '✓ تم حفظ تخصيص المنطقة وسيُطبّق عند تشغيل Multi-Zone.' : '✓ Zone override saved — applied on next Multi-Zone run.';
+  } else {
+    delete zoneOverrides[selectedZoneEditId];
+    st.style.color = '#526b64';
+    st.textContent = lang === 'ar' ? 'تمت إعادة المنطقة للقيم الافتراضية.' : 'No overrides entered — zone kept at defaults.';
+  }
+  renderZoneEditorList();
+});
+$('ze-reset-one')?.addEventListener('click', () => {
+  if (!selectedZoneEditId) return;
+  delete zoneOverrides[selectedZoneEditId];
+  ['ze-heat', 'ze-cool', 'ze-lpd', 'ze-epd', 'ze-people', 'ze-infil'].forEach(id => { if ($(id)) $(id).value = ''; });
+  $('ze-status').style.color = '#526b64';
+  $('ze-status').textContent = lang === 'ar' ? '✓ أُعيدت المنطقة للافتراضي.' : '✓ Zone reset to defaults.';
+  renderZoneEditorList();
+});
+$('ze-reset-all')?.addEventListener('click', () => {
+  zoneOverrides = {};
+  ['ze-heat', 'ze-cool', 'ze-lpd', 'ze-epd', 'ze-people', 'ze-infil'].forEach(id => { if ($(id)) $(id).value = ''; });
+  $('ze-status').style.color = '#526b64';
+  $('ze-status').textContent = lang === 'ar' ? '✓ تم مسح كل تخصيصات المناطق.' : '✓ All zone overrides cleared.';
+  renderZoneEditorList();
+});
+
+$('jump-results-pill')?.addEventListener('click', () => {
+  setActiveTab('results');
+  const newest = $('results')?.querySelector('.job-drawer');
+  if (newest) newest.open = true;
+  $('panel-results')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+});
 setActiveTab(activeTab);
 setEnvelopeMode('uniform');
 applyLanguage(lang);

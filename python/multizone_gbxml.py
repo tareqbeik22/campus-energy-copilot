@@ -1350,6 +1350,49 @@ def validate_multizone_options(payload, parsed_model):
     require(terrain in VALID_MZ_TERRAINS, f'terrain must be one of {VALID_MZ_TERRAINS}.')
     require(solar_dist in VALID_MZ_SOLAR_DIST, f'solar_distribution must be one of {VALID_MZ_SOLAR_DIST}.')
     require(0.0 <= eq_rad <= 0.9, 'equipment_radiant_fraction must be in [0.0, 0.9].')
+    raw_zo = (payload or {}).get('zone_overrides') if isinstance(payload, dict) else None
+    clean_zo = {}
+    if raw_zo is not None:
+        require(isinstance(raw_zo, dict), 'zone_overrides must be a JSON object.')
+        require(len(raw_zo) <= 200, 'zone_overrides supports at most 200 zones.')
+        for zkey, zcfg in raw_zo.items():
+            require(isinstance(zkey, str) and zkey.strip(), 'zone_overrides keys must be non-empty strings.')
+            require(len(zkey.strip()) <= 80, 'zone_overrides key too long (max 80 chars).')
+            require(isinstance(zcfg, dict), f'zone_overrides[{zkey}] must be an object.')
+            entry = {}
+            if zcfg.get('label') is not None:
+                lbl = str(zcfg['label']).strip()
+                if lbl:
+                    entry['label'] = lbl[:40]
+            z_heat_eff = heat_sp
+            z_cool_eff = cool_sp
+            if zcfg.get('heating_setpoint_C') is not None and zcfg.get('heating_setpoint_C') != '':
+                zh = float(zcfg['heating_setpoint_C'])
+                require(15.0 <= zh <= 24.0, f'zone_overrides[{zkey}].heating_setpoint_C must be in [15, 24].')
+                entry['heating_setpoint_C'] = round(zh, 2)
+                z_heat_eff = entry['heating_setpoint_C']
+            if zcfg.get('cooling_setpoint_C') is not None and zcfg.get('cooling_setpoint_C') != '':
+                zc = float(zcfg['cooling_setpoint_C'])
+                require(21.0 <= zc <= 30.0, f'zone_overrides[{zkey}].cooling_setpoint_C must be in [21, 30].')
+                entry['cooling_setpoint_C'] = round(zc, 2)
+                z_cool_eff = entry['cooling_setpoint_C']
+            if 'heating_setpoint_C' in entry or 'cooling_setpoint_C' in entry:
+                require(
+                    z_cool_eff >= z_heat_eff + 1.0,
+                    f'zone_overrides[{zkey}]: cooling_setpoint_C ({z_cool_eff}) must be at least 1.0 C above heating_setpoint_C ({z_heat_eff}).',
+                )
+            for fld, lo, hi, nd in (
+                ('lpd_w_m2', 0.0, 60.0, 3),
+                ('epd_w_m2', 0.0, 100.0, 3),
+                ('people', 0.0, 500.0, 2),
+                ('infiltration_ach', 0.0, 3.0, 4),
+            ):
+                if zcfg.get(fld) is not None and zcfg.get(fld) != '':
+                    val = float(zcfg[fld])
+                    require(lo <= val <= hi, f'zone_overrides[{zkey}].{fld} must be in [{lo}, {hi}].')
+                    entry[fld] = round(val, nd)
+            if entry:
+                clean_zo[zkey.strip()] = entry
     return {
         'schedule_profile': sched,
         'hvac_system': hvac_sys,
@@ -1369,6 +1412,7 @@ def validate_multizone_options(payload, parsed_model):
         'solar_distribution': solar_dist,
         'ground_temperatures_C': ground_temps,
         'equipment_radiant_fraction': round(eq_rad, 3),
+        'zone_overrides': clean_zo,
     }
 
 
@@ -1529,6 +1573,8 @@ def generate_multizone_idf(model, options, weather_meta):
     is_ptac = hvac_sys == 'ptac_split'
     is_real_hvac = is_vav or is_ptac
     ptac_cop = float(options['cop'])
+    zo_map = options.get('zone_overrides') or {}
+    extra_sched_blocks = []
     zone_blocks = []
     gains_blocks = []
     hvac_blocks = []
@@ -1536,6 +1582,22 @@ def generate_multizone_idf(model, options, weather_meta):
     vav_return_nodes = []
     for sp in model['spaces']:
         zn = sp['zone_name']
+        z_ov = zo_map.get(sp['id']) or zo_map.get(zn) or {}
+        eff_people = float(z_ov.get('people', sp['people']))
+        eff_lpd = float(z_ov.get('lpd_w_m2', sp['lpd_w_m2']))
+        eff_epd = float(z_ov.get('epd_w_m2', sp['epd_w_m2']))
+        eff_infil = float(z_ov.get('infiltration_ach', options['infiltration_ach']))
+        if 'heating_setpoint_C' in z_ov or 'cooling_setpoint_C' in z_ov:
+            z_heat = float(z_ov.get('heating_setpoint_C', options['heating_setpoint_C']))
+            z_cool = float(z_ov.get('cooling_setpoint_C', options['cooling_setpoint_C']))
+            sp_obj_name = f'{zn}_DualSP'
+            extra_sched_blocks.append(
+                f"Schedule:Constant,{zn}_HeatSP,Temperature,{z_heat:.2f};\n"
+                f"Schedule:Constant,{zn}_CoolSP,Temperature,{z_cool:.2f};\n"
+                f"ThermostatSetpoint:DualSetpoint,{sp_obj_name},{zn}_HeatSP,{zn}_CoolSP;"
+            )
+        else:
+            sp_obj_name = 'Dual_Setpoint_Obj'
         eq_list = f'{zn}_EqList'
         ideal = f'{zn}_IdealLoads'
         sup_node = f'{zn}_SupplyNode'
@@ -1553,7 +1615,7 @@ def generate_multizone_idf(model, options, weather_meta):
   {zn},                     !- Zone Name
   {sched_names['occupancy']}, !- Number of People Schedule Name
   People,                   !- Number of People Calculation Method
-  {sp['people']:.2f},       !- Number of People
+  {eff_people:.2f},         !- Number of People
   ,                         !- People per Floor Area
   ,                         !- Floor Area per Person
   0.3,                      !- Fraction Radiant
@@ -1566,7 +1628,7 @@ Lights,
   {sched_names['lighting']},!- Schedule Name
   Watts/Area,               !- Design Level Calculation Method
   ,                         !- Lighting Level {{W}}
-  {sp['lpd_w_m2']:.3f},     !- Watts per Floor Area {{W/m2}}
+  {eff_lpd:.3f},            !- Watts per Floor Area {{W/m2}}
   ,                         !- Watts per Person
   0.0, 0.42, 0.18;
 
@@ -1576,7 +1638,7 @@ ElectricEquipment,
   {sched_names['equipment']}, !- Schedule Name
   Watts/Area,               !- Design Level Calculation Method
   ,                         !- Design Level {{W}}
-  {sp['epd_w_m2']:.3f},     !- Watts per Floor Area {{W/m2}}
+  {eff_epd:.3f},            !- Watts per Floor Area {{W/m2}}
   ,                         !- Watts per Person
   0.0, {float(options.get('equipment_radiant_fraction', 0.30)):.3f}, 0.0;
 
@@ -1586,7 +1648,7 @@ ZoneInfiltration:DesignFlowRate,
   {sched_names['infiltration']}, !- Schedule Name
   AirChanges/Hour,          !- Design Flow Rate Calculation Method
   , , ,
-  {options['infiltration_ach']:.4f}, !- Air Changes per Hour
+  {eff_infil:.4f},          !- Air Changes per Hour
   1, 0, 0, 0;""")
 
         if hvac_sys == 'ideal_loads':
@@ -1595,7 +1657,7 @@ ZoneInfiltration:DesignFlowRate,
   {zn},                     !- Zone Name
   Dual_Control_Type,        !- Control Type Schedule Name
   ThermostatSetpoint:DualSetpoint,
-  Dual_Setpoint_Obj;
+  {sp_obj_name};
 
 ZoneHVAC:EquipmentConnections,
   {zn},                     !- Zone Name
@@ -1636,7 +1698,7 @@ ZoneHVAC:IdealLoadsAirSystem,
   {zn},                     !- Zone Name
   Dual_Control_Type,        !- Control Type Schedule Name
   ThermostatSetpoint:DualSetpoint,
-  Dual_Setpoint_Obj;
+  {sp_obj_name};
 
 Sizing:Zone,
   {zn},                     !- Zone or ZoneList Name
@@ -1745,7 +1807,7 @@ ZoneHVAC:EquipmentList,
   {zn},                     !- Zone Name
   Dual_Control_Type,        !- Control Type Schedule Name
   ThermostatSetpoint:DualSetpoint,
-  Dual_Setpoint_Obj;
+  {sp_obj_name};
 
 Sizing:Zone,
   {zn},                     !- Zone or ZoneList Name
@@ -2234,7 +2296,7 @@ ScheduleTypeLimits,Any Number;
 Schedule:Constant,Always_On,Fraction,1;
 Schedule:Constant,Dual_Control_Type,ControlType,4;
 Schedule:Constant,Activity_120W,Any Number,120;
-{sched_idf}
+{sched_idf}{(chr(10) + chr(10).join(extra_sched_blocks) + chr(10)) if extra_sched_blocks else ''}
 ThermostatSetpoint:DualSetpoint,
   Dual_Setpoint_Obj,
   {sched_names['heating']},
@@ -3144,6 +3206,26 @@ def _render_multizone_html(summary):
             '</p>'
         )
 
+    zo_report = opt.get('zone_overrides') or {}
+    zo_html = ''
+    if zo_report:
+        zo_rows = []
+        for zkey in sorted(zo_report.keys()):
+            zcfg = zo_report[zkey]
+            parts = ', '.join(f'{k}={v}' for k, v in sorted(zcfg.items()))
+            zo_rows.append(
+                f'<tr><td><bdi>{html.escape(str(zkey))}</bdi></td>'
+                f'<td><bdi>{html.escape(parts)}</bdi></td></tr>'
+            )
+        zo_html = (
+            '<h2><span class="ar">التخصيصات المطبّقة على المناطق (Per-Zone Overrides)</span>'
+            '<span class="en">Per-Zone Custom Overrides</span></h2>'
+            '<table><thead><tr>'
+            '<th><span class="ar">معرّف المنطقة</span><span class="en">Zone ID / Name</span></th>'
+            '<th><span class="ar">القيم المخصّصة</span><span class="en">Overridden Parameters</span></th>'
+            f'</tr></thead><tbody>{"".join(zo_rows)}</tbody></table>'
+        )
+
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -3245,6 +3327,7 @@ html[lang="en"] .ar{{display:none}}
 </tr></thead>
 <tbody>{''.join(rows_html)}</tbody>
 </table>
+{zo_html}
 {sbc_html}
 </div>
 <script>
@@ -3414,6 +3497,7 @@ def run_multizone_gbxml(package, job_review, job_run, payload, cfg, weather_path
             a = math.sin(dlat / 2.0) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2.0) ** 2
             sug_dist_km = round(6371.0 * 2.0 * math.asin(min(1.0, math.sqrt(a))), 1)
 
+    zo_map_sum = options.get('zone_overrides') or {}
     model_summary = {
         'filename': model['filename'],
         'building_name': model['building_name'],
@@ -3434,9 +3518,13 @@ def run_multizone_gbxml(package, job_review, job_run, payload, cfg, weather_path
                 'storey_name': sp.get('storey_name', ''),
                 'area_m2': round(float(sp.get('area_m2', 0.0)), 3),
                 'volume_m3': round(float(sp.get('volume_m3', 0.0)), 3),
-                'lpd_w_m2': round(float(sp.get('lpd_w_m2', 0.0)), 3),
-                'epd_w_m2': round(float(sp.get('epd_w_m2', 0.0)), 3),
-                'people': round(float(sp.get('people', 0.0)), 3),
+                'lpd_w_m2': round(float((zo_map_sum.get(sp['id']) or zo_map_sum.get(sp['zone_name']) or {}).get('lpd_w_m2', sp.get('lpd_w_m2', 0.0))), 3),
+                'epd_w_m2': round(float((zo_map_sum.get(sp['id']) or zo_map_sum.get(sp['zone_name']) or {}).get('epd_w_m2', sp.get('epd_w_m2', 0.0))), 3),
+                'people': round(float((zo_map_sum.get(sp['id']) or zo_map_sum.get(sp['zone_name']) or {}).get('people', sp.get('people', 0.0))), 3),
+                'infiltration_ach': round(float((zo_map_sum.get(sp['id']) or zo_map_sum.get(sp['zone_name']) or {}).get('infiltration_ach', options.get('infiltration_ach', 0.35))), 4),
+                'heating_setpoint_C': round(float((zo_map_sum.get(sp['id']) or zo_map_sum.get(sp['zone_name']) or {}).get('heating_setpoint_C', options.get('heating_setpoint_C', 20.0))), 2),
+                'cooling_setpoint_C': round(float((zo_map_sum.get(sp['id']) or zo_map_sum.get(sp['zone_name']) or {}).get('cooling_setpoint_C', options.get('cooling_setpoint_C', 24.0))), 2),
+                'customized': bool(zo_map_sum.get(sp['id']) or zo_map_sum.get(sp['zone_name'])),
             }
             for sp in model.get('spaces', [])
         ],

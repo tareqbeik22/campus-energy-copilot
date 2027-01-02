@@ -279,6 +279,7 @@ def make_web_server(host, port, manager):
             self.send_header('Content-Length', str(length))
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Content-Type-Options', 'nosniff')
+            self.send_header('X-Frame-Options', 'SAMEORIGIN')
             self.send_header('Referrer-Policy', 'no-referrer')
             self.send_header('Content-Security-Policy', CSP)
             for k, v in (extra or {}).items():
